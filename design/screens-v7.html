@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철도감 시안 v7 · 제철이 키우기 강화</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fcf5ea; --surface:#fff8ec; --ink:#1c1b17; --sub:#5f5a4e; --line:#eadfc9; --accent:#f35242; --red:#a82516; --autumn:#ffd8b5; --winter:#d6ebfa; --spring:#ffd9e8; --summer:#cfeed6;
+    --holo:linear-gradient(115deg,#ffd6f0 0%,#c9f0ff 22%,#e8ffc9 40%,#fff1b8 58%,#ffd0e8 76%,#cfd8ff 100%); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#e9e1d0; font-family:"Gowun Dodum","Malgun Gothic",system-ui,sans-serif; color:var(--ink); padding:28px; }
+  h1 { font-family:"Jua"; font-weight:400; font-size:24px; margin-bottom:4px; }
+  .note { font-size:13px; color:var(--sub); margin-bottom:22px; max-width:1150px; }
+  .row { display:flex; gap:28px; align-items:flex-start; }
+  .col > b { display:block; font-size:13px; margin-bottom:8px; }
+  .phone { width:360px; height:740px; background:var(--bg); border-radius:34px; border:6px solid #1c1b17; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  .status { height:26px; font-size:12px; display:flex; justify-content:space-between; padding:6px 20px 0; color:var(--sub); }
+  .body { flex:1; overflow:hidden; padding:2px 18px 0; }
+  img { display:block; }
+  .seal { filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 2px rgba(60,40,10,.22)); }
+  .shadow { filter:brightness(0) opacity(.18); }
+  .top { display:flex; justify-content:space-between; align-items:center; height:46px; }
+  .top h2 { font-family:"Jua"; font-weight:400; font-size:24px; }
+  .demo { font-size:12px; color:var(--sub); border:1.5px dashed #b9ab8c; border-radius:14px; padding:6px 12px; }
+  .sec { font-family:"Jua"; font-size:16px; display:flex; justify-content:space-between; align-items:baseline; margin:12px 0 8px; }
+  .sec small { font-family:"Gowun Dodum"; font-size:12px; color:var(--sub); }
+
+  /* ① 홈: 성장 링 */
+  .hero { background:var(--autumn); border-radius:24px; padding:12px 14px 14px; margin:4px 0 12px; }
+  .me { display:flex; gap:12px; align-items:center; }
+  .ring { width:86px; height:86px; border-radius:43px; flex:none; display:grid; place-items:center; background:conic-gradient(var(--accent) 0 38%, #f3dcc2 38% 100%); }
+  .ring .in { width:74px; height:74px; border-radius:37px; background:var(--autumn); display:grid; place-items:center; }
+  .ring img { width:64px; height:64px; }
+  .me .t small { display:block; font-size:12px; color:#7a4a22; }
+  .me .t b { font-family:"Jua"; font-weight:400; font-size:18px; display:block; line-height:1.3; }
+  .me .t span { font-size:13px; }
+  .me .t span em { font-style:normal; font-family:"Jua"; color:var(--red); }
+  .todo { margin-top:10px; background:var(--surface); border-radius:18px; padding:10px 10px 10px 12px; display:flex; align-items:center; gap:12px; }
+  .todo img { width:48px; height:48px; flex:none; }
+  .todo .t { flex:1; }
+  .todo .t b { font-family:"Jua"; font-weight:400; font-size:16px; }
+  .todo .t span { display:block; font-size:12px; color:var(--sub); white-space:nowrap; }
+  .todo .t em { font-style:normal; font-family:"Jua"; color:var(--red); }
+  .eat { height:44px; padding:0 16px; border-radius:22px; background:var(--ink); color:#fff; font-family:"Jua"; font-size:15px; display:grid; place-items:center; white-space:nowrap; }
+  .streak { display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:10px 14px; }
+  .streak .wk { display:flex; gap:4px; }
+  .streak .wk i { width:26px; height:26px; border-radius:13px; background:var(--line); display:grid; place-items:center; font-style:normal; font-size:13px; }
+  .streak .wk i.on { background:#ffcf6e; }
+  .streak .wk i.now { background:#fff; border:2px dashed var(--accent); }
+  .streak p { flex:1; font-size:12px; line-height:1.4; color:var(--sub); }
+  .streak p b { font-family:"Jua"; font-weight:400; font-size:15px; color:var(--ink); display:block; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .tile { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:8px; text-align:center; }
+  .tile img { width:42px; height:42px; margin:0 auto 2px; }
+  .tile b { font-family:"Jua"; font-weight:400; font-size:14px; display:block; }
+  .tile span { font-size:12px; color:var(--sub); }
+  .tile.holo { background:var(--holo); border:2px solid #fff; }
+  .tile.last span { color:var(--red); font-family:"Jua"; }
+
+  .tabbar { height:78px; background:var(--surface); border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:flex-start; padding-top:8px; }
+  .tab { width:84px; text-align:center; font-size:12px; color:var(--sub); }
+  .tab i { display:block; font-style:normal; font-size:22px; line-height:30px; }
+  .tab.on { color:var(--ink); font-family:"Jua"; font-size:13px; }
+  .tab.mid i { width:58px; height:58px; border-radius:29px; background:var(--accent); color:#fff; margin:-28px auto 2px; display:grid; place-items:center; font-size:24px; box-shadow:0 4px 0 #c9402f; border:3px solid #fff; }
+  .tab.mid { color:var(--ink); font-family:"Jua"; font-size:13px; }
+
+  /* ② 제철이 방 */
+  .back { height:44px; display:flex; align-items:center; font-size:15px; color:var(--sub); }
+  .stage { background:var(--autumn); border-radius:26px; padding:12px 14px 14px; text-align:center; }
+  .stage img.main { width:132px; height:132px; margin:0 auto; }
+  .stage b { font-family:"Jua"; font-weight:400; font-size:21px; display:block; margin-top:2px; }
+  .stage .bar { height:12px; border-radius:6px; background:#f3dcc2; margin:8px 0 4px; overflow:hidden; }
+  .stage .bar i { display:block; height:100%; width:38%; background:var(--accent); }
+  .stage span { font-size:12px; color:#7a4a22; }
+  .next { display:flex; gap:12px; align-items:center; background:var(--surface); border:2px dashed #c9b893; border-radius:20px; padding:10px 14px; margin-top:10px; }
+  .next .q { position:relative; width:64px; height:64px; flex:none; }
+  .next .q img { width:64px; height:64px; }
+  .next .q::after { content:"?"; position:absolute; inset:0; display:grid; place-items:center; font-family:"Jua"; font-size:26px; color:var(--sub); }
+  .next .t b { font-family:"Jua"; font-weight:400; font-size:15px; display:block; }
+  .next .t span { font-size:12px; color:var(--sub); line-height:1.45; display:block; }
+  .closet { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .cl { border-radius:16px; padding:8px 6px; text-align:center; border:2px solid transparent; position:relative; min-height:44px; }
+  .cl .sw { height:62px; border-radius:12px; display:grid; place-items:center; margin-bottom:4px; }
+  .cl img { width:42px; height:42px; }
+  .th-spring { background:radial-gradient(#ffb3d1 22%, transparent 24%) 0 0/18px 18px, #ffd9e8; }
+  .th-summer { background:radial-gradient(#9fd8ab 22%, transparent 24%) 0 0/18px 18px, #cfeed6; }
+  .th-autumn { background:radial-gradient(#fcc8a0 20%, transparent 22%) 0 0/18px 18px, #ffd8b5; }
+  .th-winter { background:radial-gradient(#ffffff 22%, transparent 24%) 0 0/18px 18px, #d6ebfa; }
+  .cl.lock .sw { filter:grayscale(.8); opacity:.55; }
+  .cl span { font-family:"Jua"; font-size:12px; display:block; }
+  .cl small { font-size:12px; color:var(--sub); display:block; line-height:1.25; }
+  .cl.wear { border-color:var(--ink); background:#fff; }
+  .cl.wear::after { content:"적용 중"; white-space:nowrap; position:absolute; top:-8px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; font-family:"Jua"; font-size:12px; padding:3px 9px; border-radius:9px; }
+  .cl.lock img { filter:grayscale(1) brightness(1.05) contrast(.6); opacity:.6; }
+
+  /* ③ 승급 */
+  .lvup { position:absolute; inset:0; background:radial-gradient(circle at 50% 36%, #fff7d6 0 30%, #ffe1a8 31% 60%, #ffc98a 61%); display:flex; flex-direction:column; align-items:center; padding-top:70px; }
+  .lvup .lab { font-family:"Jua"; font-size:16px; color:#8a4b1c; }
+  .lvup h3 { font-family:"Jua"; font-weight:400; font-size:30px; margin:4px 0 14px; }
+  .evo { display:flex; align-items:center; gap:10px; }
+  .evo .old { width:70px; height:70px; opacity:.6; }
+  .evo .arr { font-family:"Jua"; font-size:26px; color:var(--red); }
+  .evo .new { width:170px; height:170px; }
+  .ray { position:absolute; font-size:24px; color:#f2a43c; }
+  .gift { margin-top:16px; width:300px; background:#fff; border-radius:20px; padding:12px 14px; box-shadow:0 3px 0 #e8c98f; }
+  .gift .h { font-family:"Jua"; font-size:14px; color:var(--red); margin-bottom:6px; }
+  .gift li { list-style:none; font-size:14px; padding:4px 0; display:flex; gap:8px; align-items:center; }
+  .gift li em { font-style:normal; font-size:18px; }
+  .gift li b { font-family:"Jua"; font-weight:400; }
+  .cta { position:absolute; left:18px; right:18px; bottom:62px; height:56px; border-radius:28px; background:#d63a2a; color:#fff; font-family:"Jua"; font-size:19px; display:grid; place-items:center; box-shadow:0 4px 0 #c9402f; }
+  .ghost { position:absolute; left:0; right:0; bottom:12px; height:44px; display:grid; place-items:center; font-size:14px; color:#4a2e14; }
+  .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.15em; }
+  .ic.fill { fill:currentColor; stroke:none; }
+  .ld { display:inline-block; width:8px; height:8px; border-radius:4px; background:#3ab26a; margin-right:6px; vertical-align:1px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+<symbol id="i-album" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9.5 8.5h5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.5l2.2 10.5h10l2-7.5H6.6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+<symbol id="i-dish" viewBox="0 0 24 24"><path d="M3.5 14.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M12 6v3M9 9.5h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4z"/><path d="M3.5 8 12 12l8.5-4M12 12v9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 5-5 3.5 3.5 2.5-2.5 4 4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.2 3.6-8.3.9 1.7 1.5 2.6 2.7 3.1.2-2.6 1.4-4.6 3.2-6.1-.1 3.6 3.5 5.9 3.5 11.1C18.5 18.4 15.9 21 12 21z"/></symbol>
+</defs></svg>
+<h1>제철도감 시안 v7 · 제철이를 키우고 싶게</h1>
+<div class="note">XP가 다시 먹게 만드는 엔진이니 성장을 눈에 보이게 만든다. ① 홈 맨 위에 제철이 + 성장 링 + "이거 먹으면 몇 XP". 주간 연속 인증 칸. ② 제철이 방: 다음 모습은 실루엣으로 궁금하게, 단계 보상, 배경 테마(계절 씰 3장 모으면 그 계절 배경 해금, 제철이 단계 모습은 그대로). ③ 승급 연출: 새 모습 + 받은 보상. 새 에셋 없이 지금 있는 제철이 10장으로만 구성. 2026-11-11</div>
+
+<div class="row">
+
+<!-- ① 홈 -->
+<div class="col"><b>① 홈 · 제철이 성장이 맨 위로</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>제철도감</h2><span class="demo">시연 10/27</span></div>
+    <div class="hero">
+      <div class="me">
+        <div class="ring"><div class="in"><img class="seal" src="../assets/png/mascot_tier2.png" alt="제철이"></div></div>
+        <div class="t"><small>24절기 상강 · 철든 사람 제철이</small><b>사냥꾼까지 185 XP!</b><span>밤 하나면 <em>+10 XP</em></span></div>
+      </div>
+      <div class="todo">
+        <img class="seal" src="../assets/png/food_chestnut.png" alt="">
+        <div class="t"><b>밤</b><span><em>D-4</em> · 10/31 마감</span></div>
+        <div class="eat">먹었어요</div>
+      </div>
+    </div>
+    <div class="streak">
+      <div class="wk"><i class="on"><svg class="ic fill"><use href="#i-flame"/></svg></i><i class="on"><svg class="ic fill"><use href="#i-flame"/></svg></i><i class="on"><svg class="ic fill"><use href="#i-flame"/></svg></i><i class="now">?</i></div>
+      <p><b>3주 연속 먹는 중</b>이번 주 하나 더 먹으면 +20 XP</p>
+    </div>
+    <div class="sec">이번 달 제철 <small>✦ 무지개 칸 = 홀로그램 씰</small></div>
+    <div class="grid">
+      <div class="tile last"><img class="seal" src="../assets/png/food_chestnut.png" alt=""><b>밤</b><span>D-4</span></div>
+      <div class="tile holo"><img class="seal" src="../assets/png/food_gizzard_shad.png" alt=""><b>전어</b><span>✦ 절정</span></div>
+      <div class="tile holo"><img class="seal" src="../assets/png/food_apple.png" alt=""><b>사과</b><span>✦ 절정</span></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="tab on"><i><svg class="ic"><use href="#i-home"/></svg></i>홈</div><div class="tab mid"><i><svg class="ic"><use href="#i-camera"/></svg></i>인증</div><div class="tab"><i><svg class="ic"><use href="#i-album"/></svg></i>씰 앨범</div></div>
+</div></div>
+
+<!-- ② 제철이 방 -->
+<div class="col"><b>② 제철이 방 (홈·앨범에서 제철이를 누르면)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="back">← 제철이</div>
+    <div class="stage th-autumn">
+      <img class="seal main" src="../assets/png/mascot_tier2.png" alt="">
+      <b>철든 사람 제철이</b>
+      <div class="bar"><i></i></div>
+      <span>XP 115 / 300 · 올해 시즌 · 12월 31일까지</span>
+    </div>
+    <div class="next">
+      <div class="q"><img class="shadow" src="../assets/png/mascot_tier3.png" alt=""></div>
+      <div class="t"><b>다음 모습: 제철 사냥꾼</b><span>300 XP에 공개 · 받는 것: 사과 바구니 소품, 앨범 금테두리</span></div>
+    </div>
+    <div class="sec">배경 테마 <small>계절 씰 3장 모으면 그 계절 배경</small></div>
+    <div class="closet">
+      <div class="cl lock"><div class="sw th-spring"><img src="../assets/png/mascot_tier2.png" alt=""></div><span>봄</span><small><svg class="ic"><use href="#i-lock"/></svg> 0/3</small></div>
+      <div class="cl"><div class="sw th-summer"><img class="seal" src="../assets/png/mascot_tier2.png" alt=""></div><span>여름</span><small>받음</small></div>
+      <div class="cl wear"><div class="sw th-autumn"><img class="seal" src="../assets/png/mascot_tier2.png" alt=""></div><span>가을</span><small>받음</small></div>
+      <div class="cl lock"><div class="sw th-winter"><img src="../assets/png/mascot_tier2.png" alt=""></div><span>겨울</span><small><svg class="ic"><use href="#i-lock"/></svg> 0/3</small></div>
+    </div>
+    <div class="sec">올해 기록 <small>1월 1일에 새 시즌</small></div>
+    <div class="streak" style="margin-top:0">
+      <div class="wk"><i class="on"><svg class="ic fill"><use href="#i-flame"/></svg></i><i class="on"><svg class="ic fill"><use href="#i-flame"/></svg></i><i class="on"><svg class="ic fill"><use href="#i-flame"/></svg></i></div>
+      <p><b>3주 연속 · 씰 7장 · 도장 9개</b>최장 연속 기록 5주</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- ③ 승급 -->
+<div class="col"><b>③ 승급 연출 (인증 결과 다음에 한 번)</b>
+<div class="phone">
+  <div class="lvup">
+    <div class="lab">300 XP 달성!</div>
+    <h3>제철이가 자랐어요</h3>
+    <div class="evo"><img class="seal old" src="../assets/png/mascot_tier2.png" alt=""><span class="arr">➜</span><img class="seal new" src="../assets/png/mascot_tier3.png" alt=""></div>
+    <span class="ray" style="left:40px;top:150px">✦</span><span class="ray" style="right:46px;top:120px">✦</span><span class="ray" style="right:70px;top:300px;font-size:18px">✦</span>
+    <div style="font-family:'Jua';font-size:22px;margin-top:6px">제철 사냥꾼</div>
+    <ul class="gift">
+      <li class="h" style="list-style:none">새로 받은 것</li>
+      <li><b>사과 바구니</b> 소품</li>
+      <li><b>앨범 금테두리</b></li>
+      <li>다음 모습 <b>계절 포식자</b>는 700 XP</li>
+    </ul>
+  </div>
+  <div class="cta">제철이 보러 가기</div>
+  <div class="ghost">나중에</div>
+</div></div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철이(쿼카) v2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff8ec; color: #1c1b17; font-family: "Malgun Gothic","Apple SD Gothic Neo",sans-serif; padding: 30px 34px 40px; width: 1160px; }
+  h1 { font-size: 24px; }
+  .sub { font-size: 13px; color: #5f5a4e; margin: 4px 0 20px; }
+  .row { display: flex; gap: 16px; }
+  .card { border-radius: 26px; width: 272px; padding: 14px 6px 14px; text-align: center; }
+  .card svg { display: block; margin: 0 auto; }
+  .card b { display: block; font-size: 15px; margin-top: 4px; }
+  .card span { display: block; font-size: 12px; color: #4a463c; margin-top: 3px; }
+  .ink { fill: none; stroke: #1c1b17; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <clipPath id="qClip">
+      <ellipse cx="150" cy="124" rx="92" ry="68"/>
+      <ellipse cx="150" cy="214" rx="70" ry="60"/>
+    </clipPath>
+
+    <!-- 제철이(쿼카) 기본 몸 -->
+    <g id="qBase">
+      <!-- 꼬리 (가늘고 짧게) -->
+      <path d="M212 264C232 260 250 268 254 282C242 286 226 282 208 274Z" fill="#937762"/>
+      <!-- 귀: 옆머리 위쪽에 작고 둥글게 -->
+      <circle cx="56" cy="88" r="22" fill="#b39579"/>
+      <circle cx="60" cy="90" r="11" fill="#dba99b"/>
+      <circle cx="244" cy="85" r="22" fill="#b39579"/>
+      <circle cx="240" cy="87" r="11" fill="#dba99b"/>
+      <!-- 몸 + 그림자 -->
+      <g clip-path="url(#qClip)">
+        <rect width="300" height="300" fill="#937762"/>
+        <g transform="translate(-9 -6)" fill="#b39579">
+          <ellipse cx="150" cy="124" rx="92" ry="68"/>
+          <ellipse cx="150" cy="214" rx="70" ry="60"/>
+        </g>
+      </g>
+      <!-- 배, 주둥이 -->
+      <ellipse cx="146" cy="228" rx="40" ry="33" fill="#ebdfcc"/>
+      <ellipse cx="148" cy="150" rx="53" ry="36" fill="#f1e6d4"/>
+      <!-- 손, 발 -->
+      <ellipse cx="114" cy="205" rx="16" ry="12" fill="#b39579" transform="rotate(-14 114 205)"/>
+      <ellipse cx="182" cy="206" rx="16" ry="12" fill="#b39579" transform="rotate(12 182 206)"/>
+      <ellipse cx="110" cy="270" rx="28" ry="12" fill="#937762"/>
+      <ellipse cx="188" cy="271" rx="28" ry="12" fill="#937762"/>
+      <!-- 코, 입 (쿼카의 웃는 입) -->
+      <path d="M134 131Q150 120 166 131Q164 149 150 151Q136 149 134 131Z" fill="#33231c"/>
+      <path class="ink" d="M150 151V159M123 152Q137 177 150 163Q163 177 177 152"/>
+      <!-- 눈 -->
+      <path class="ink" d="M104 112Q106 123 104 134M196 111Q194 123 196 133"/>
+    </g>
+
+    <!-- 눈 위 틱 -->
+    <g id="qTicks" class="ink">
+      <path d="M96 97L99 103M110 97L107 103M190 96L193 102M204 96L201 102"/>
+    </g>
+
+    <!-- 단풍잎 -->
+    <g id="maple">
+      <path d="M0 22L-2 0" stroke="#a63a2a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M0 -48L9 -30L28 -39L22 -18L41 -14L24 -1L30 14L9 8L2 26L-6 8L-27 14L-21 -1L-38 -14L-21 -18L-27 -39L-8 -30Z" fill="#f35242" stroke="#f35242" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M0 20L0 -38M0 -4L-20 -16M0 -4L20 -16M0 8L-16 6M0 8L16 6" stroke="#c43c2c" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- 꽃잎 -->
+    <path id="petal" d="M0 9C-11 3 -11 -9 -5 -12L0 -8L5 -12C11 -9 11 3 0 9Z"/>
+    <!-- 눈송이 -->
+    <g id="flake" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round">
+      <path d="M0 -11V11M-9.5 -5.5L9.5 5.5M-9.5 5.5L9.5 -5.5"/>
+    </g>
+  </defs>
+</svg>
+
+<h1>제철이 (쿼카) v2 — 계절 4종</h1>
+<div class="sub">기준표 v0 적용 · 몸은 그대로, 계절은 소품과 배경으로 · 2026-11-10</div>
+
+<div class="row">
+
+  <!-- 봄 -->
+  <div class="card" style="background:#ffd9e8">
+    <svg viewBox="0 0 300 300" width="256">
+      <use href="#qBase"/>
+      <use href="#qTicks"/>
+      <g transform="translate(192 58) rotate(14)">
+        <g fill="#ffb3d1">
+          <ellipse cx="0" cy="-13" rx="9" ry="13"/>
+          <ellipse cx="0" cy="-13" rx="9" ry="13" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-13" rx="9" ry="13" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-13" rx="9" ry="13" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-13" rx="9" ry="13" transform="rotate(288)"/>
+        </g>
+        <circle r="6" fill="#ffe08a"/>
+      </g>
+      <use href="#petal" fill="#ff8fbd" transform="translate(40 40) rotate(-20) scale(1.3)"/>
+      <use href="#petal" fill="#ffffff" transform="translate(262 150) rotate(30) scale(1.1)"/>
+      <use href="#petal" fill="#ff8fbd" transform="translate(34 214) rotate(60) scale(1.0)"/>
+      <use href="#petal" fill="#ffffff" transform="translate(270 238) rotate(-40) scale(1.2)"/>
+    </svg>
+    <b>봄 · 벚꽃</b><span>머리에 꽃 한 송이, 꽃잎이 흩날려요</span>
+  </div>
+
+  <!-- 여름 -->
+  <div class="card" style="background:#cfeed6">
+    <svg viewBox="0 0 300 300" width="256">
+      <use href="#qBase"/>
+      <use href="#qTicks"/>
+      <g transform="rotate(-7 150 80)">
+        <path d="M103 80A47 47 0 0 1 197 80Z" fill="#3f9a4a"/>
+        <path d="M110 80A40 40 0 0 1 190 80Z" fill="#f35242"/>
+        <ellipse cx="130" cy="66" rx="3.2" ry="5.5" fill="#1c1b17" transform="rotate(-18 130 66)"/>
+        <ellipse cx="150" cy="56" rx="3.2" ry="5.5" fill="#1c1b17"/>
+        <ellipse cx="170" cy="66" rx="3.2" ry="5.5" fill="#1c1b17" transform="rotate(18 170 66)"/>
+      </g>
+      <circle cx="40" cy="40" r="13" fill="#ffd34d"/>
+      <g stroke="#f2a43c" stroke-width="4" stroke-linecap="round">
+        <path d="M40 16V22M40 58V64M16 40H22M58 40H64M23 23L27 27M53 53L57 57M57 23L53 27M27 53L23 57"/>
+      </g>
+      <path d="M268 140C274 150 278 156 268 164C258 156 262 150 268 140Z" fill="#8fc3e8"/>
+      <path d="M32 160C38 170 42 176 32 184C22 176 26 170 32 160Z" fill="#8fc3e8"/>
+      <path d="M270 226C275 234 278 239 270 245C262 239 265 234 270 226Z" fill="#8fc3e8"/>
+    </svg>
+    <b>여름 · 수박</b><span>수박 모자에 햇볕과 물방울</span>
+  </div>
+
+  <!-- 가을 -->
+  <div class="card" style="background:#ffd8b5">
+    <svg viewBox="0 0 300 300" width="256">
+      <use href="#qBase"/>
+      <use href="#qTicks"/>
+      <use href="#maple" transform="translate(196 60) rotate(18) scale(0.62)"/>
+      <use href="#maple" transform="translate(40 44) rotate(-24) scale(0.4)"/>
+      <path d="M268 140C276 142 278 154 268 162C258 154 260 142 268 140Z" fill="#f2a43c"/>
+      <path d="M268 162V170" stroke="#c97d1c" stroke-width="3" stroke-linecap="round"/>
+      <use href="#maple" transform="translate(34 214) rotate(40) scale(0.32)"/>
+      <path d="M270 236C278 238 280 250 270 258C260 250 262 238 270 236Z" fill="#f35242"/>
+    </svg>
+    <b>가을 · 단풍</b><span>머리에 단풍잎, 낙엽이 떨어져요</span>
+  </div>
+
+  <!-- 겨울 -->
+  <div class="card" style="background:#d6ebfa">
+    <svg viewBox="0 0 300 300" width="256">
+      <use href="#qBase"/>
+      <path d="M97 84C94 34 122 20 150 20C178 20 206 34 203 84Z" fill="#f35242"/>
+      <path d="M92 78Q150 90 208 78L210 100Q150 112 90 100Z" fill="#d73a2c"/>
+      <path d="M106 84V104M122 87V108M138 88V109M154 88V109M170 87V108M186 84V104" stroke="#f98b7f" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="150" cy="22" r="15" fill="#ffffff"/>
+      <path d="M80 182Q150 214 220 182L226 204Q150 240 74 204Z" fill="#0e5236"/>
+      <path d="M77 193Q150 227 223 193" stroke="#ffe08a" stroke-width="5" fill="none"/>
+      <path d="M196 210Q216 222 214 254L192 251Q198 230 188 216Z" fill="#0e5236"/>
+      <path d="M193 240L214 243" stroke="#ffe08a" stroke-width="5" stroke-linecap="round"/>
+      <use href="#flake" transform="translate(40 52)"/>
+      <use href="#flake" transform="translate(268 150) scale(0.8)"/>
+      <use href="#flake" transform="translate(34 196) scale(0.9)"/>
+      <use href="#flake" transform="translate(270 232) scale(1.1)"/>
+      <circle cx="30" cy="112" r="3.5" fill="#fff"/>
+      <circle cx="274" cy="190" r="3.5" fill="#fff"/>
+    </svg>
+    <b>겨울 · 비니</b><span>비니와 목도리, 눈이 내려요</span>
+  </div>
+</div>
+</body>
+</html>

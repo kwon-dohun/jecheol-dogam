@@ -1,0 +1,143 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "design/screens-v2.html"
+        ],
+        "createdAt": "2026-11-10T17:39:21.439Z",
+        "reason": "Claude: 말풍선 꼬리(.bubble::after 삼각형 border)라 카드 옆 강조선이 아님"
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "design/screens-v1.html"
+        ],
+        "createdAt": "2026-11-10T17:41:24.390Z",
+        "reason": "Claude: 시안용 임시 봉지 톱니. 앱 구현 땐 봉지를 래스터 에셋으로 만든다"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v0.html"
+        ],
+        "createdAt": "2026-11-10T18:09:26.672Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임에 탭바·버튼이 화면 하단에 붙는 것. 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v1.html"
+        ],
+        "createdAt": "2026-11-10T18:09:27.207Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임에 탭바·버튼이 화면 하단에 붙는 것. 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v2.html"
+        ],
+        "createdAt": "2026-11-10T18:09:27.729Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임에 탭바·버튼이 화면 하단에 붙는 것. 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v3.html"
+        ],
+        "createdAt": "2026-11-10T18:09:28.318Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임에 탭바·버튼이 화면 하단에 붙는 것. 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v4.html"
+        ],
+        "createdAt": "2026-11-10T18:09:28.866Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임에 탭바·버튼이 화면 하단에 붙는 것. 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v5.html"
+        ],
+        "createdAt": "2026-11-10T18:09:29.424Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임에 탭바·버튼이 화면 하단에 붙는 것. 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v6.html"
+        ],
+        "createdAt": "2026-11-10T18:09:29.975Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임에 탭바·버튼이 화면 하단에 붙는 것. 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v7.html"
+        ],
+        "createdAt": "2026-11-10T18:09:30.485Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임에 탭바·버튼이 화면 하단에 붙는 것. 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "design/screens-v8.html"
+        ],
+        "createdAt": "2026-11-10T18:37:29.118Z",
+        "reason": "Claude: detect 결과 .phone/.body 폰 프레임(하단 고정 버튼·탭바). 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v8.html"
+        ],
+        "createdAt": "2026-11-10T18:37:29.606Z",
+        "reason": "Claude: detect 결과 .phone/.body 폰 프레임(하단 고정 버튼·탭바). 기기 화면 가장자리라 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v9.html"
+        ],
+        "createdAt": "2026-11-10T18:48:09.471Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임 하단 탭바·고정 버튼. 의도된 배치"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "design/screens-v10.html"
+        ],
+        "createdAt": "2026-11-10T19:37:03.462Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임 하단 탭바·버튼과 .map 전면 지도(가장자리까지 채우는 배경). 의도된 배치"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/screens-v10.html"
+        ],
+        "createdAt": "2026-11-10T19:37:03.734Z",
+        "reason": "Claude: detect 결과 .phone 폰 프레임 하단 탭바·버튼과 .map 전면 지도(가장자리까지 채우는 배경). 의도된 배치"
+      }
+    ]
+  }
+}

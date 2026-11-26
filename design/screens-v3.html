@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철도감 화면 시안 v3 · 살아있는 홈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Bagel+Fat+One&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff8ec; --surface:#ffffff; --ink:#1c1b17; --sub:#5f5a4e; --line:#ede4d3; --accent:#e8553e; --autumn:#ffe1c7; --winter:#cde8fa;
+    --holo:linear-gradient(135deg,#ffd6e8 0%,#fff3b8 28%,#c9f2d8 52%,#cfe3ff 76%,#e6d4ff 100%); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#e9e1d0; font-family:"Noto Sans KR",system-ui,sans-serif; color:var(--ink); padding:28px; }
+  h1 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:24px; margin-bottom:4px; }
+  .note { font-size:13px; color:var(--sub); margin-bottom:22px; max-width:1100px; }
+  .row { display:flex; gap:28px; align-items:flex-start; }
+  .col > b { display:block; font-size:13px; margin-bottom:8px; }
+  .phone { width:360px; height:740px; background:var(--bg); border-radius:34px; border:6px solid #1c1b17; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  .status { height:26px; font-size:12px; display:flex; justify-content:space-between; padding:6px 20px 0; color:var(--sub); }
+  .body { flex:1; overflow:hidden; padding:4px 18px 0; }
+  img { display:block; }
+  .seal { filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 2px rgba(60,40,10,.22)); }
+  .ghost { filter:grayscale(1) brightness(1.2) contrast(.55) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); opacity:.6; }
+
+  .top { display:flex; justify-content:space-between; align-items:center; height:48px; }
+  .top h2 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:24px; }
+  .datechip { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; background:var(--surface); border:1.5px dashed #d3c6af; color:var(--sub); height:36px; padding:0 14px; border-radius:18px; display:inline-flex; align-items:center; }
+
+  /* 절기 상식 */
+  .jeolgi { background:#fff1c2; border:1.5px solid #f0d98a; border-radius:18px; padding:10px 14px; margin:6px 0 10px; }
+  .jeolgi .h { display:flex; justify-content:space-between; align-items:center; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; color:#7a5a00; }
+  .jeolgi .h span { font-family:"Noto Sans KR",system-ui,sans-serif; font-size:12px; }
+  .jeolgi p { font-size:13px; line-height:1.45; margin-top:3px; }
+  .jeolgi p b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  }
+
+  .talk { display:flex; gap:8px; align-items:flex-end; margin-bottom:10px; }
+  .talk img { width:70px; height:70px; flex:none; }
+  .say { flex:1; background:var(--autumn); border-radius:20px 20px 20px 6px; padding:10px 14px; }
+  .say small { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:12px; color:#8a4b1c; }
+  .say p { font-size:13px; line-height:1.45; margin-top:2px; }
+  .say p b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  }
+
+  .due { background:var(--surface); border:2px solid var(--accent); border-radius:20px; padding:10px 14px 12px 10px; display:flex; gap:12px; align-items:center; margin-bottom:10px; }
+  .due img { width:54px; height:54px; flex:none; }
+  .due .t { flex:1; }
+  .due .t b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:17px; }
+  .due .t span { display:block; font-size:12px; color:var(--sub); }
+  .due .meter { height:8px; border-radius:4px; background:var(--line); margin-top:6px; overflow:hidden; }
+  .due .meter i { display:block; height:100%; background:var(--accent); }
+  .dd { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400; font-size:22px; color:#d2416a; line-height:1; text-align:right; }
+  .dd small { display:block; font-size:12px; color:var(--sub); font-family:"Noto Sans KR",system-ui,sans-serif; margin-top:2px; }
+  .due.urgent { background:#ffe3ec; }
+
+  .sec { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:15px; margin:4px 0 6px; display:flex; justify-content:space-between; align-items:baseline; }
+  .sec small { font-family:"Noto Sans KR",system-ui,sans-serif; font-size:12px; color:var(--sub); }
+  .seals { display:flex; gap:8px; margin-bottom:10px; }
+  .sl { flex:1; text-align:center; border-radius:16px; padding:8px; background:var(--holo); border:2px solid #fff; box-shadow:0 1px 0 #e0d3e8; min-height:44px; }
+  .sl img { width:44px; height:44px; margin:0 auto; }
+  .sl span { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:12px; color:#3b2a4a; }
+  .sl.got { background:var(--surface); border-color:var(--line); box-shadow:none; }
+
+  .live { display:flex; gap:8px; }
+  .lv { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:8px 12px; font-size:12px; line-height:1.4; min-height:44px; }
+  .lv b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:15px; display:block; }
+  .lv .dot { display:inline-block; width:7px; height:7px; border-radius:4px; background:#2ba35b; margin-right:4px; vertical-align:1px; }
+  .lv.soon { background:var(--winter); border-color:#bcd8ea; }
+  .mock { font-size:12px; color:var(--sub); }
+  .hidden-note { margin-top:10px; font-size:12px; color:var(--sub); text-align:center; }
+  .hidden-note u { color:var(--ink); }
+
+  .tabbar { height:78px; background:var(--surface); border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:flex-start; padding-top:8px; }
+  .tab { width:84px; text-align:center; font-size:12px; color:var(--sub); }
+  .tab i { display:block; font-style:normal; font-size:22px; line-height:30px; }
+  .tab.on { color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; }
+  .tab.mid i { width:58px; height:58px; border-radius:29px; background:var(--accent); color:#fff; margin:-28px auto 2px; display:grid; place-items:center; font-size:24px;  border:3px solid #fff; }
+  .tab.mid { color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; }
+
+  /* 설정: 음식 종류 */
+  .back { height:44px; display:flex; align-items:center; font-size:15px; color:var(--sub); }
+  .big { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:24px; line-height:1.3; margin:2px 0 4px; }
+  .desc { font-size:13px; color:var(--sub); line-height:1.5; margin-bottom:12px; }
+  .rec { display:inline-block; background:#e7f4e4; color:#2ba35b; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:12px; padding:5px 12px; border-radius:12px; margin-bottom:12px; }
+  .cat { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:10px 14px; display:flex; align-items:center; gap:12px; margin-bottom:8px; min-height:64px; }
+  .cat .ics { display:flex; flex:none; width:70px; }
+  .cat .ics img { width:34px; height:34px; margin-right:-12px; }
+  .cat .t { flex:1; }
+  .cat .t b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:16px; }
+  .cat .t span { display:block; font-size:12px; color:var(--sub); }
+  .cat.off .ics, .cat.off .t { opacity:.5; }
+  .sw { width:52px; height:32px; border-radius:16px; background:#2ba35b; position:relative; flex:none; }
+  .sw::after { content:""; position:absolute; right:3px; top:3px; width:26px; height:26px; border-radius:13px; background:#fff; }
+  .sw.off { background:#cfc6b4; }
+  .sw.off::after { right:auto; left:3px; }
+  .foot { font-size:12px; color:var(--sub); line-height:1.5; margin-top:6px; }
+  .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.15em; }
+  .ic.fill { fill:currentColor; stroke:none; }
+  .ld { display:inline-block; width:8px; height:8px; border-radius:4px; background:#2ba35b; margin-right:6px; vertical-align:1px; }
+
+  /* ── 디자인 시스템 v1 (2026-11-11): 크림 · 딥그린 제목·탭바 · 검정 알약 버튼 · 노랑 포인트 ── */
+  :root { --green:#0e5236; --on-green:#cfe3d6; --yellow:#ffe68a; --muted:#5f5a4e; --line-soft:#f1e9da; --dash:#d3c6af;
+    --display:"Bagel Fat One","Noto Sans KR",sans-serif; --sans:"Noto Sans KR",system-ui,sans-serif; --num:"Space Grotesk","Noto Sans KR",sans-serif; }
+  body { font-family:var(--sans); }
+  h1 { font-family:var(--display); font-weight:400; color:var(--green); }
+  .body { padding-left:20px; padding-right:20px; }
+  /* 화면 제목은 딥그린 */
+  .top h2, .dhead h3, .big, .logo, .ob h2, .obt, .title { color:var(--green); line-height:1.18; }
+  /* 주 버튼: 검정 알약 58px */
+  .cta, .cta2, .barfix .main, .main2 { height:58px; border-radius:29px; background:var(--ink); color:#fff8ec; font-family:var(--sans); font-weight:800; font-size:16px; box-shadow:none; }
+  .cta { left:20px; right:20px; bottom:28px; }
+  .barfix { padding:12px 20px 28px; }
+  /* 보조 버튼: 흰 바탕 + 2px 잉크 테두리 */
+  .cta.dark { background:var(--ink); box-shadow:none; }
+  .barfix .sub, .sub2 {height:58px; border-radius:29px; background:#fff; color:var(--ink); border:2px solid var(--ink); font-family:var(--sans); font-weight:800; font-size:16px; box-shadow:none; }
+  .ghost { font-family:var(--sans); font-weight:700; font-size:14px; color:var(--muted); min-height:44px; }
+  /* 하단 탭바: 딥그린 84px, 가운데 노랑 원 */
+  .tabbar { height:84px; background:var(--green); border-top:none; border-radius:28px 28px 0 0; padding-top:10px; }
+  .tab, .tab.on, .tab.mid { font-family:var(--sans); font-size:13px; line-height:18px; font-weight:500; color:var(--on-green); }
+  .tab.on { color:var(--yellow); font-weight:800; }
+  .tab i { height:30px; line-height:30px; display:grid; place-items:center; margin-bottom:4px; font-size:22px; }
+  .tab.mid { color:var(--yellow); font-weight:800; }
+  .tab.mid i { width:64px; height:64px; border-radius:32px; background:var(--yellow); color:var(--ink); border:5px solid #fff8ec; box-shadow:none; margin:-44px auto 4px; font-size:26px; }
+  /* 카드와 타일 */
+  .tile, .list, .box, .next { border-radius:20px; }
+  .tile { box-shadow:0 4px 10px rgba(28,27,23,.08); }
+  .hero, .badge, .rhero { border-radius:26px; }
+  /* 강조 카드: 딥그린 + 노랑 버튼 */
+  .trend { background:var(--green); }
+  .trend .pic { background:rgba(255,248,236,.14); }
+  .trend .lab { color:var(--yellow); }
+  .trend span { color:var(--on-green); }
+  .trend .src { color:var(--on-green); opacity:.8; }
+  .trend .go { background:var(--yellow); color:var(--ink); font-weight:800; min-height:44px; border-radius:22px; }
+  /* 칩: 선택 = 잉크 */
+  .chip { border-radius:13px; }
+  /* 씰 3단계 막대 16×4 */
+  .pips i { width:16px; height:4px; border-radius:2px; background:#e4daca; }
+  .pips i.n { background:var(--ink); } .pips i.h { background:var(--holo); } .pips i.g { background:var(--gold); }
+  /* 씰 앨범 판: 세이지 */
+  .album { border-radius:26px; }
+  .slot { border-color:var(--dash); background:rgba(255,255,255,.5); }
+  .st.on { background:var(--ink); color:#fff8ec; border-color:var(--ink); }
+  .r.on { border-color:#2ba35b; color:#2ba35b; }
+  /* 숫자 */
+  .clock b, .sum b { font-family:var(--num); font-weight:700; }
+  .lock { background:#14301f; background-image:none; }
+  .heart { color:#d2416a; }
+  /* 눌림·포커스 */
+  .cta:active, .main:active, .main2:active, .sub:active, .sub2:active { transform:scale(.97); transition:transform .12s; }
+  :focus-visible { outline:3px solid var(--green); outline-offset:2px; }
+  .pin.ad { color:#e8553e; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+<symbol id="i-album" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9.5 8.5h5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.5l2.2 10.5h10l2-7.5H6.6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+<symbol id="i-dish" viewBox="0 0 24 24"><path d="M3.5 14.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M12 6v3M9 9.5h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4z"/><path d="M3.5 8 12 12l8.5-4M12 12v9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 5-5 3.5 3.5 2.5-2.5 4 4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.2 3.6-8.3.9 1.7 1.5 2.6 2.7 3.1.2-2.6 1.4-4.6 3.2-6.1-.1 3.6 3.5 5.9 3.5 11.1C18.5 18.4 15.9 21 12 21z"/></symbol>
+</defs></svg>
+<h1>제철도감 시안 v3 · 띠부씰 + 매일 달라지는 홈 + 음식 종류 숨기기</h1>
+<div class="note">① 기본 홈(10/27): 한자 대신 "오늘의 절기 상식". ② 설정 > 음식 종류: 안 먹을 종류를 끄면 홈·앨범에서 아예 사라진다. 기본값은 전부 켜짐(추천). ③ 생선·해산물을 끈 뒤의 같은 날 홈: 전어와 굴이 빠지고 그 자리를 다른 음식이 채운다. 2026-11-11</div>
+
+<div class="row">
+
+<!-- ① 기본 홈 -->
+<div class="col"><b>① 홈 · 10월 27일 (전부 보기, 기본값)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>제철도감</h2><span class="datechip">10/27 · 오늘로</span></div>
+    <div class="jeolgi">
+      <div class="h">오늘의 절기 상식 · 상강<span>입동까지 10일</span></div>
+      <p>상강은 <b>첫 서리가 내리는 때</b>예요. 옛날엔 서리 오기 전에 가을걷이를 끝내려고 온 동네가 바빴대요.</p>
+    </div>
+    <div class="talk">
+      <img class="seal" src="../assets/png/mascot_autumn.png" alt="제철이">
+      <div class="say"><small>제철이의 오늘 한 입</small><p>서리 맞은 감은 <b>떫은맛이 빠져서</b> 더 달아요!</p></div>
+    </div>
+    <div class="due urgent">
+      <img class="ghost" src="../assets/png/food_chestnut.png" alt="">
+      <div class="t"><b>밤 씰 이번 주 마감!</b><span>놓치면 내년 8월이에요</span><div class="meter"><i style="width:87%"></i></div></div>
+      <div class="dd">D-4<small>10/31 마감</small></div>
+    </div>
+    <div class="sec">지금 먹으면 홀로그램 씰 <small>절정 4종</small></div>
+    <div class="seals">
+      <div class="sl got"><img class="seal" src="../assets/png/food_persimmon.png" alt=""><span>감 ✓</span></div>
+      <div class="sl"><img class="ghost" src="../assets/png/food_gizzard_shad.png" alt=""><span>전어</span></div>
+      <div class="sl"><img class="ghost" src="../assets/png/food_apple.png" alt=""><span>사과</span></div>
+      <div class="sl"><img class="ghost" src="../assets/png/food_sweetpotato.png" alt=""><span>고구마</span></div>
+    </div>
+    <div class="live">
+      <div class="lv"><span class="dot"></span>오늘<b>528명이 밤 씰</b><span class="mock">시연용 숫자</span></div>
+      <div class="lv soon">곧 오픈<b>굴 씰 D-5</b>11월 1일부터</div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="tab on"><i><svg class="ic"><use href="#i-home"/></svg></i>홈</div><div class="tab mid"><i><svg class="ic"><use href="#i-camera"/></svg></i>인증</div><div class="tab"><i><svg class="ic"><use href="#i-album"/></svg></i>씰 앨범</div></div>
+</div></div>
+
+<!-- ② 설정 -->
+<div class="col"><b>② 설정 › 음식 종류</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="back">← 설정</div>
+    <div class="big">안 먹는 건 빼드릴게요</div>
+    <div class="desc">끈 종류는 홈과 씰 앨범에서 안 보여요.<br>언제든 다시 켤 수 있고, 모은 씰은 그대로 남아요.</div>
+    <span class="rec">추천: 전부 켜두기</span>
+    <div class="cat"><div class="ics"><img src="../assets/png/food_apple.png" alt=""><img src="../assets/png/food_persimmon.png" alt=""><img src="../assets/png/food_peach.png" alt=""></div><div class="t"><b>과일</b><span>딸기·수박·감·사과 외 6</span></div><div class="sw"></div></div>
+    <div class="cat"><div class="ics"><img src="../assets/png/food_bomdong.png" alt=""><img src="../assets/png/food_dalrae.png" alt=""><img src="../assets/png/food_corn.png" alt=""></div><div class="t"><b>채소·나물</b><span>봄동·냉이·감자·고구마 외 4</span></div><div class="sw"></div></div>
+    <div class="cat off"><div class="ics"><img src="../assets/png/food_gizzard_shad.png" alt=""><img src="../assets/png/food_yellowtail.png" alt=""><img src="../assets/png/food_eel.png" alt=""></div><div class="t"><b>생선</b><span>전어·방어·장어·갈치</span></div><div class="sw off"></div></div>
+    <div class="cat off"><div class="ics"><img src="../assets/png/food_oyster.png" alt=""><img src="../assets/png/food_cockle.png" alt=""><img src="../assets/png/food_webfoot_octopus.png" alt=""></div><div class="t"><b>조개·해산물</b><span>굴·꼬막·대게·꽃게 외 4</span></div><div class="sw off"></div></div>
+    <div class="cat"><div class="ics"><img src="../assets/png/food_gunsan_jjamppong.png" alt=""><img src="../assets/png/food_jeonju_bibimbap.png" alt=""><img src="../assets/png/food_chuncheon_dakgalbi.png" alt=""></div><div class="t"><b>지역 음식</b><span>군산 짬뽕·전주 비빔밥·춘천 닭갈비</span></div><div class="sw"></div></div>
+    <div class="foot">전부 끌 수는 없어요. 최소 한 종류는 켜져 있어야 해요.</div>
+  </div>
+</div></div>
+
+<!-- ③ 숨긴 뒤 홈 -->
+<div class="col"><b>③ 홈 · 10월 27일 (생선·해산물 끔)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>제철도감</h2><span class="datechip">10/27 · 오늘로</span></div>
+    <div class="jeolgi">
+      <div class="h">오늘의 절기 상식 · 상강<span>입동까지 10일</span></div>
+      <p>상강은 <b>첫 서리가 내리는 때</b>예요. 옛날엔 서리 오기 전에 가을걷이를 끝내려고 온 동네가 바빴대요.</p>
+    </div>
+    <div class="talk">
+      <img class="seal" src="../assets/png/mascot_autumn.png" alt="제철이">
+      <div class="say"><small>제철이의 오늘 한 입</small><p>서리 맞은 감은 <b>떫은맛이 빠져서</b> 더 달아요!</p></div>
+    </div>
+    <div class="due urgent">
+      <img class="ghost" src="../assets/png/food_chestnut.png" alt="">
+      <div class="t"><b>밤 씰 이번 주 마감!</b><span>놓치면 내년 8월이에요</span><div class="meter"><i style="width:87%"></i></div></div>
+      <div class="dd">D-4<small>10/31 마감</small></div>
+    </div>
+    <div class="sec">지금 먹으면 홀로그램 씰 <small>절정 3종</small></div>
+    <div class="seals">
+      <div class="sl got"><img class="seal" src="../assets/png/food_persimmon.png" alt=""><span>감 ✓</span></div>
+      <div class="sl"><img class="ghost" src="../assets/png/food_apple.png" alt=""><span>사과</span></div>
+      <div class="sl"><img class="ghost" src="../assets/png/food_sweetpotato.png" alt=""><span>고구마</span></div>
+    </div>
+    <div class="live">
+      <div class="lv"><span class="dot"></span>오늘<b>528명이 밤 씰</b><span class="mock">시연용 숫자</span></div>
+      <div class="lv soon">곧 오픈<b>귤 씰 D-5</b>11월 1일부터</div>
+    </div>
+    <div class="hidden-note">생선·해산물은 숨겼어요 · <u>설정에서 바꾸기</u></div>
+  </div>
+  <div class="tabbar"><div class="tab on"><i><svg class="ic"><use href="#i-home"/></svg></i>홈</div><div class="tab mid"><i><svg class="ic"><use href="#i-camera"/></svg></i>인증</div><div class="tab"><i><svg class="ic"><use href="#i-album"/></svg></i>씰 앨범</div></div>
+</div></div>
+
+</div>
+</body>
+</html>

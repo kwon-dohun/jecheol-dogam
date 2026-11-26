@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철도감 화면 시안 v0</title>
+<style>
+  :root {
+    --bg:#fcf5ea; --surface:#fff8ec; --ink:#1c1b17; --sub:#5f5a4e; --line:#eadfc9;
+    --accent:#f35242; --autumn:#ffd8b5; --winter:#d6ebfa; --spring:#ffd9e8; --summer:#cfeed6;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#e9e1d0; font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; color:var(--ink); padding:28px; }
+  h1 { font-size:20px; margin-bottom:4px; }
+  .note { font-size:13px; color:var(--sub); margin-bottom:22px; }
+  .row { display:flex; gap:28px; align-items:flex-start; }
+  .col > b { display:block; font-size:13px; margin-bottom:8px; }
+  .phone { width:360px; height:740px; background:var(--bg); border-radius:34px; border:6px solid #1c1b17; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  .status { height:26px; font-size:12px; display:flex; justify-content:space-between; padding:6px 20px 0; color:var(--sub); }
+  .body { flex:1; overflow:hidden; padding:6px 18px 0; }
+  img { display:block; }
+
+  /* 상단바 */
+  .top { display:flex; justify-content:space-between; align-items:center; height:48px; }
+  .top h2 { font-size:20px; font-weight:800; letter-spacing:-0.5px; }
+  .iconbtn { width:44px; height:44px; border-radius:22px; background:var(--surface); border:1px solid var(--line); display:grid; place-items:center; font-size:18px; }
+  .chip { display:inline-flex; align-items:center; height:28px; padding:0 11px; border-radius:14px; font-size:12px; font-weight:700; }
+  .chip.date { background:var(--surface); border:1px solid var(--line); color:var(--sub); height:36px; padding:0 14px; font-size:13px; font-weight:600; }
+  .last { background:var(--accent); color:#fff; }
+  .soon { background:var(--winter); color:#24506b; }
+  .peak { background:#ffe08a; color:#5a4300; }
+
+  /* 홈 */
+  .hero { background:var(--autumn); border-radius:24px; padding:14px 16px; display:flex; align-items:center; gap:10px; margin:10px 0 14px; }
+  .hero img { width:84px; height:84px; }
+  .hero p { font-size:13px; color:#6b4a2a; }
+  .hero h3 { font-size:18px; margin-top:2px; line-height:1.25; }
+  .sec { font-size:13px; font-weight:700; color:var(--sub); margin:14px 0 8px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:10px 14px 10px 10px; display:flex; align-items:center; gap:12px; margin-bottom:10px; min-height:76px; }
+  .card img { width:56px; height:56px; flex:none; }
+  .card .t { flex:1; }
+  .card .t b { font-size:16px; }
+  .card .t span { display:block; font-size:12px; color:var(--sub); margin-top:2px; }
+  .card.hot { border:2px solid var(--accent); }
+  .strip { display:flex; gap:10px; }
+  .mini { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:18px; text-align:center; padding:8px 8px 10px; min-height:44px; }
+  .mini img { width:52px; height:52px; margin:0 auto 2px; }
+  .mini span { font-size:12px; font-weight:600; }
+
+  /* 탭바 */
+  .tabbar { height:78px; background:var(--surface); border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:flex-start; padding-top:8px; position:relative; }
+  .tab { width:84px; text-align:center; font-size:12px; color:var(--sub); }
+  .tab i { display:block; font-style:normal; font-size:22px; line-height:30px; }
+  .tab.on { color:var(--ink); font-weight:800; }
+  .tab.mid i { width:56px; height:56px; border-radius:28px; background:var(--accent); color:#fff; margin:-26px auto 2px; display:grid; place-items:center; font-size:26px; box-shadow:0 4px 0 #c9402f; }
+  .tab.mid { color:var(--ink); font-weight:700; }
+
+  /* 확인/결과 공통 */
+  .back { height:44px; display:flex; align-items:center; font-size:15px; color:var(--sub); gap:6px; }
+  .big { font-size:22px; font-weight:800; line-height:1.3; margin:4px 0 14px; }
+  .box { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:12px 14px; margin-bottom:12px; }
+  .kv { display:flex; justify-content:space-between; font-size:14px; padding:5px 0; }
+  .kv span:first-child { color:var(--sub); }
+  .lock { font-size:12px; color:var(--sub); margin-top:4px; }
+  .opts { display:flex; gap:8px; flex-wrap:wrap; }
+  .opt { min-height:44px; padding:0 14px; border-radius:22px; border:1.5px solid var(--line); background:var(--surface); display:inline-flex; align-items:center; font-size:14px; font-weight:600; }
+  .opt.sel { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .cta { position:absolute; left:18px; right:18px; bottom:18px; height:54px; border-radius:27px; background:var(--accent); color:#fff; font-size:17px; font-weight:800; display:grid; place-items:center; box-shadow:0 4px 0 #c9402f; }
+  .cta.ghost { background:transparent; color:var(--sub); box-shadow:none; height:44px; bottom:12px; font-size:14px; font-weight:600; }
+
+  /* 결과 */
+  .result { text-align:center; }
+  .result .stage { background:var(--autumn); border-radius:28px; margin:6px 0 14px; padding:18px 0 10px; }
+  .result .stage img { width:150px; height:150px; margin:0 auto; }
+  .xp { display:flex; justify-content:center; gap:8px; margin-bottom:12px; }
+  .xp .chip { background:var(--surface); border:1px solid var(--line); height:32px; font-size:13px; }
+  .up { background:var(--ink); color:#fff; border-radius:22px; padding:12px; display:flex; align-items:center; gap:12px; text-align:left; margin-bottom:10px; }
+  .up img { width:62px; height:62px; flex:none; }
+  .up small { color:#cfc7b4; font-size:12px; display:block; }
+  .up b { font-size:16px; }
+  .badge { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:10px 14px; text-align:left; font-size:14px; display:flex; gap:10px; align-items:center; }
+  .badge em { font-style:normal; font-size:24px; }
+
+  /* 도감 */
+  .tier { background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:12px 14px; display:flex; gap:12px; align-items:center; margin:6px 0 12px; }
+  .tier img { width:76px; height:76px; flex:none; }
+  .tier b { font-size:17px; }
+  .bar { height:10px; background:var(--line); border-radius:5px; margin:8px 0 4px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:36%; background:var(--accent); border-radius:5px; }
+  .tier span { font-size:12px; color:var(--sub); }
+  .tabs { display:flex; gap:6px; margin-bottom:10px; }
+  .st { flex:1; min-height:44px; border-radius:22px; display:grid; place-items:center; font-size:13px; font-weight:700; background:var(--surface); border:1px solid var(--line); color:var(--sub); }
+  .st.on { background:var(--autumn); border-color:#f2b98a; color:var(--ink); }
+  .prog { font-size:13px; color:var(--sub); margin-bottom:8px; }
+  .prog b { color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .cell { background:var(--surface); border:1px solid var(--line); border-radius:18px; text-align:center; padding:8px 8px; }
+  .cell img { width:62px; height:62px; margin:0 auto 2px; }
+  .cell span { font-size:12px; font-weight:700; }
+  .cell.empty img { filter:grayscale(1) brightness(1.15) contrast(0.6); opacity:.55; }
+  .cell.empty span { color:#6e6859; font-weight:600; }
+  .cell.new { border:2px solid var(--accent); }
+  .badges { display:flex; gap:8px; margin-top:12px; }
+  .bd { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:16px; text-align:center; padding:8px 8px; font-size:12px; min-height:44px; }
+  .bd em { font-style:normal; font-size:20px; display:block; }
+  .bd.off { opacity:.45; }
+</style>
+</head>
+<body>
+<h1>제철도감 화면 시안 v0</h1>
+<div class="note">홈 · 인증 확인 · 인증 결과 · 도감 4장. 기준일 11/11 (가을 막바지). 캐릭터는 assets/png 실제 파일, 제철 상태는 design/season-data.md 코드대로. 2026-11-11</div>
+
+<div class="row">
+
+<!-- S-02 홈 -->
+<div class="col"><b>S-02 홈 (이번 주 제철)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>제철도감</h2><div class="iconbtn" aria-label="지도">🗺</div></div>
+    <span class="chip date">시연 날짜 11/11 · 오늘로</span>
+    <div class="hero">
+      <img src="../assets/png/mascot_autumn.png" alt="">
+      <div><p>11월 둘째 주 · 가을</p><h3>가을 제철, 이번 달이<br>마지막이에요</h3></div>
+    </div>
+    <div class="sec">막바지 3 · 놓치면 내년이에요</div>
+    <div class="card hot"><img src="../assets/png/food_gizzard_shad.png" alt=""><div class="t"><b>전어</b><span>도감 칸 비어 있어요</span></div><span class="chip last">막바지</span></div>
+    <div class="card"><img src="../assets/png/food_persimmon.png" alt=""><div class="t"><b>감</b><span>인증 완료</span></div><span class="chip last" style="background:#6e6859">막바지</span></div>
+    <div class="sec">곧 시작</div>
+    <div class="strip">
+      <div class="mini"><img src="../assets/png/food_oyster.png" alt=""><span>굴</span></div>
+      <div class="mini"><img src="../assets/png/food_tangerine.png" alt=""><span>귤</span></div>
+      <div class="mini"><img src="../assets/png/food_yellowtail.png" alt=""><span>방어</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab on"><i>🏠</i>홈</div>
+    <div class="tab mid"><i>📷</i>인증</div>
+    <div class="tab"><i>📖</i>도감</div>
+  </div>
+</div></div>
+
+<!-- S-05 인증 확인 -->
+<div class="col"><b>S-05 인증 확인 (영수증)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="back">← 다시 찍기</div>
+    <div class="big">영수증을 읽었어요.<br>무엇을 드셨나요?</div>
+    <div class="box">
+      <div class="kv"><span>가게</span><b>동네마트</b></div>
+      <div class="kv"><span>결제일</span><b>2026.11.10</b></div>
+      <div class="lock">🔒 읽은 내용은 수정할 수 없어요</div>
+    </div>
+    <div class="sec">음식 (추천)</div>
+    <div class="opts" style="margin-bottom:6px">
+      <span class="opt sel">전어</span><span class="opt">감</span><span class="opt">직접 고르기</span>
+    </div>
+    <div class="sec">어디서 드셨나요?</div>
+    <div class="opts">
+      <span class="opt sel">마트 +5</span><span class="opt">집 주변 식당 +10</span><span class="opt">온라인 주문 +15</span><span class="opt">직접 방문 +30</span>
+    </div>
+    <div class="lock" style="margin-top:12px">전어 첫 인증이라 첫 칸 +10이 더해져요</div>
+  </div>
+  <div class="cta">인증 확인</div>
+</div></div>
+
+<!-- S-06 결과 -->
+<div class="col"><b>S-06 인증 결과</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body result">
+    <div class="big" style="margin-top:10px">도감 칸이 채워졌어요!</div>
+    <div class="stage"><img src="../assets/png/food_gizzard_shad.png" alt=""></div>
+    <div class="xp"><span class="chip">마트 +5</span><span class="chip">첫 칸 +10</span><span class="chip" style="background:var(--ink);color:#fff">XP 105</span></div>
+    <div class="up"><img src="../assets/png/mascot_tier2.png" alt=""><div><small>승급했어요</small><b>철부지 → 철든 사람</b></div></div>
+    <div class="badge"><em>🥢</em><div><b>첫 한 입</b><br><span style="color:var(--sub);font-size:12px">새 뱃지를 얻었어요</span></div></div>
+  </div>
+  <div class="cta" style="bottom:62px">도감 보러 가기</div>
+  <div class="cta ghost">홈으로</div>
+</div></div>
+
+<!-- S-07 도감 -->
+<div class="col"><b>S-07 도감</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>도감</h2><div class="iconbtn" aria-label="설정">⚙</div></div>
+    <div class="tier">
+      <img src="../assets/png/mascot_tier2.png" alt="">
+      <div style="flex:1"><b>철든 사람</b><div class="bar"><i></i></div><span>XP 105 / 300 · 제철 사냥꾼까지 195</span></div>
+    </div>
+    <div class="tabs"><div class="st">봄</div><div class="st">여름</div><div class="st on">가을</div><div class="st">겨울</div><div class="st">지역</div></div>
+    <div class="prog">가을 <b>2</b> / 5 모았어요</div>
+    <div class="grid">
+      <div class="cell new"><img src="../assets/png/food_gizzard_shad.png" alt=""><span>전어</span></div>
+      <div class="cell"><img src="../assets/png/food_persimmon.png" alt=""><span>감</span></div>
+      <div class="cell empty"><img src="../assets/png/food_apple.png" alt=""><span>사과</span></div>
+      <div class="cell empty"><img src="../assets/png/food_chestnut.png" alt=""><span>밤</span></div>
+      <div class="cell empty"><img src="../assets/png/food_sweetpotato.png" alt=""><span>고구마</span></div>
+    </div>
+    <div class="sec" style="margin-top:14px">뱃지</div>
+    <div class="badges">
+      <div class="bd"><em>🥢</em>첫 한 입</div>
+      <div class="bd off"><em>🍂</em>가을 마스터</div>
+      <div class="bd off"><em>🗺</em>지역 탐험</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><i>🏠</i>홈</div>
+    <div class="tab mid"><i>📷</i>인증</div>
+    <div class="tab on"><i>📖</i>도감</div>
+  </div>
+</div></div>
+
+</div>
+</body>
+</html>

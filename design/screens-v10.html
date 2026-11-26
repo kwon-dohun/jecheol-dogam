@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철도감 시안 v10 · 남은 화면</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Bagel+Fat+One&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff8ec; --surface:#ffffff; --ink:#1c1b17; --sub:#5f5a4e; --line:#ede4d3; --accent:#e8553e; --btn:#1c1b17; --red:#d2416a;
+    --winter:#cde8fa; --winter-ink:#1c1b17; --kraft:#e3efe6; --gold:#d9a43a;
+    --holo:linear-gradient(135deg,#ffd6e8 0%,#fff3b8 28%,#c9f2d8 52%,#cfe3ff 76%,#e6d4ff 100%); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#e9e1d0; font-family:"Noto Sans KR",system-ui,sans-serif; color:var(--ink); padding:28px; }
+  h1 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:24px; margin-bottom:4px; }
+  .note { font-size:13px; color:var(--sub); margin-bottom:20px; max-width:1560px; line-height:1.5; }
+  .row { display:flex; gap:28px; align-items:flex-start; margin-bottom:34px; }
+  .col > b { display:block; font-size:13px; margin-bottom:8px; }
+  .phone { width:360px; height:740px; background:var(--bg); border-radius:34px; border:6px solid #1c1b17; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  .status { height:26px; font-size:12px; display:flex; justify-content:space-between; padding:6px 20px 0; color:var(--sub); }
+  .body { flex:1; overflow:hidden; padding:2px 18px 0; }
+  img { display:block; }
+  .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.15em; }
+  .ic.fill { fill:currentColor; stroke:none; }
+  .seal { filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 2px rgba(60,40,10,.22)); }
+  .gray { filter:grayscale(1) brightness(.4) contrast(.2); opacity:.22; }
+  .top { display:flex; justify-content:space-between; align-items:center; height:46px; }
+  .top h2 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:24px; }
+  .demo { font-size:12px; color:var(--sub); border:1.5px dashed #d3c6af; border-radius:14px; padding:6px 12px; }
+  .iconbtn { width:44px; height:44px; border-radius:22px; background:var(--surface); border:1px solid var(--line); display:grid; place-items:center; font-size:20px; color:var(--ink); }
+  .sec { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:16px; display:flex; justify-content:space-between; align-items:baseline; margin:12px 0 8px; }
+  .sec small { font-family:"Noto Sans KR",system-ui,sans-serif; font-size:12px; color:var(--sub); }
+  .back { height:44px; display:flex; align-items:center; justify-content:space-between; font-size:15px; color:var(--sub); }
+  .tabbar { height:78px; background:var(--surface); border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:flex-start; padding-top:8px; }
+  .tab { width:84px; text-align:center; font-size:12px; color:var(--sub); }
+  .tab i { display:block; font-style:normal; font-size:22px; line-height:30px; }
+  .tab.on { color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; }
+  .tab.mid i { width:58px; height:58px; border-radius:29px; background:var(--btn); color:#fff; margin:-28px auto 2px; display:grid; place-items:center; font-size:26px;  border:3px solid #fff; }
+  .tab.mid { color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; }
+  .cta { position:absolute; left:18px; right:18px; bottom:22px; height:56px; border-radius:28px; background:var(--btn); color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:19px; display:grid; place-items:center;  }
+  .barfix { position:absolute; left:0; right:0; bottom:0; padding:12px 18px 22px; background:linear-gradient(transparent, var(--bg) 24%); display:flex; gap:8px; }
+  .barfix .main { flex:1; height:56px; border-radius:28px; background:var(--btn); color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:18px; display:grid; place-items:center;  }
+  .barfix .sub { height:56px; padding:0 18px; border-radius:28px; background:var(--surface); border:1.5px solid var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:15px; display:flex; align-items:center; gap:6px; }
+
+  /* ① 홈 */
+  .hero { background:var(--winter); border-radius:24px; padding:12px 14px; display:flex; gap:10px; align-items:center; margin:2px 0 10px; }
+  .hero img { width:68px; height:68px; flex:none; }
+  .hero small { display:block; font-size:12px; color:var(--winter-ink); margin-bottom:2px; }
+  .hero small .jg { display:inline-block; background:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; padding:2px 8px; border-radius:8px; margin-right:5px; }
+  .hero p { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:17px; line-height:1.35; }
+  .trend { background:var(--ink); color:#fff; border-radius:24px; padding:12px 14px; display:flex; gap:12px; align-items:center; }
+  .trend .pic { width:74px; height:74px; border-radius:20px; background:#34312a; display:grid; place-items:center; flex:none; }
+  .trend .pic img { width:62px; height:62px; }
+  .trend .t { flex:1; }
+  .trend .lab { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:12px; color:#ffe68a; display:flex; align-items:center; gap:4px; }
+  .trend b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:19px; display:block; margin:1px 0; }
+  .trend span { font-size:12px; color:#ddd5c4; display:block; line-height:1.4; }
+  .trend .src { font-size:11px; color:#a9a08d; margin-top:2px; }
+  .trend .go { height:40px; padding:0 12px; border-radius:20px; background:#fff; color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:14px; display:grid; place-items:center; white-space:nowrap; align-self:flex-end; }
+  .legend { font-size:12px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .tile { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:8px; text-align:center; min-height:84px; }
+  .tile img { width:42px; height:42px; margin:0 auto 1px; }
+  .tile b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:14px; display:block; }
+  .tile span { font-size:12px; color:var(--sub); }
+  .tile.holo { background:var(--holo); border:2px solid #fff; }
+  .tile.holo span { color:#3b2a4a; }
+  .pips { display:flex; justify-content:center; gap:3px; margin-top:3px; }
+  .pips i { width:14px; height:5px; border-radius:3px; background:#e4daca; }
+  .pips i.n { background:#8d8676; } .pips i.h { background:linear-gradient(90deg,#ff9ed6,#8fd7ff,#b8f59b); } .pips i.g { background:var(--gold); }
+  .next { margin-top:10px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:10px 14px; font-size:13px; display:flex; align-items:center; gap:8px; }
+  .next b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  }
+
+  /* ② 음식 상세 */
+  .heart { width:44px; height:44px; border-radius:22px; background:#ffe3ec; color:var(--red); display:grid; place-items:center; font-size:20px; }
+  .dhead { display:flex; gap:14px; align-items:center; }
+  .dhead img { width:92px; height:92px; flex:none; }
+  .dhead h3 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:28px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+  .chip { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:12px; padding:4px 10px; border-radius:12px; background:var(--surface); border:1px solid var(--line); }
+  .chip.peak { background:var(--holo); border-color:#fff; color:#3b2a4a; }
+  .steps { display:flex; gap:6px; margin-top:12px; }
+  .stp { flex:1; border-radius:14px; padding:8px; text-align:center; border:1.5px solid var(--line); background:var(--surface); }
+  .stp b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700;  font-size:13px; display:block; }
+  .stp span { font-size:12px; color:var(--sub); }
+  .stp.done { border-color:#8d8676; }
+  .stp.now { background:var(--holo); border:2px solid #fff; box-shadow:0 0 0 1.5px #d4c3e6; }
+  .stp.now span { color:#3b2a4a; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; }
+  .stp.gold { border:2px solid var(--gold); }
+  .eatlike { background:#fff1c2; border-radius:16px; padding:10px 14px; display:flex; gap:10px; align-items:center; }
+  .eatlike .ic { color:#a86a00; font-size:20px; flex:none; }
+  .eatlike p { font-size:13px; line-height:1.4; }
+  .eatlike b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:15px; }
+  .list { background:var(--surface); border:1px solid var(--line); border-radius:18px; }
+  .li { display:flex; align-items:center; gap:10px; padding:10px 14px; min-height:52px; border-bottom:1px solid var(--line); }
+  .li:last-child { border-bottom:none; }
+  .li .t { flex:1; }
+  .li .t b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:15px; }
+  .li .t span { display:block; font-size:12px; color:var(--sub); }
+  .li .t span.hot { display:inline; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:11px; color:#fff; background:var(--btn); border-radius:8px; padding:2px 7px; margin-left:4px; vertical-align:2px; }
+  .li .ic.chev { color:var(--sub); font-size:18px; }
+
+  /* ③ 레시피 */
+  .rhero { background:var(--winter); border-radius:24px; height:150px; position:relative; display:grid; place-items:center; }
+  .bowl { width:150px; height:70px; border-radius:0 0 75px 75px; background:#fff; position:absolute; bottom:22px; background:linear-gradient(#fff 80%, #eadfc9 80%); }
+  .rhero img { position:absolute; width:96px; height:96px; bottom:44px; }
+  .rmeta { display:flex; gap:12px; margin:10px 0 4px; font-size:13px; color:var(--sub); }
+  .rmeta span { display:flex; align-items:center; gap:4px; }
+  .ing { display:flex; flex-wrap:wrap; gap:6px; }
+  .ing span { font-size:13px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:5px 10px; }
+  .ing span.main { border:1.5px solid var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; }
+  .how { counter-reset:s; }
+  .how li { list-style:none; display:flex; gap:10px; font-size:13px; line-height:1.45; padding:5px 0; }
+  .how li::before { counter-increment:s; content:counter(s); flex:none; width:22px; height:22px; border-radius:11px; background:var(--ink); color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:12px; display:grid; place-items:center; }
+  .tip { margin-top:6px; display:flex; gap:8px; align-items:center; background:var(--surface); border:1px dashed #d3c6af; border-radius:14px; padding:8px 12px; font-size:13px; }
+  .tip img { width:34px; height:34px; flex:none; }
+
+  /* ④ 결과 */
+  .big { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:24px; line-height:1.25; text-align:center; margin:12px 0 10px; }
+  .got { background:var(--holo); border:4px solid #fff; border-radius:28px; width:150px; height:150px; margin:0 auto 12px; padding:12px; transform:rotate(-5deg); box-shadow:0 8px 18px rgba(80,40,90,.22); }
+  .got img { width:100%; height:100%; }
+  .box { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:12px 14px; margin-bottom:10px; }
+  .box .h { display:flex; justify-content:space-between; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:15px; margin-bottom:8px; }
+  .box .h span { font-family:"Noto Sans KR",system-ui,sans-serif; font-size:12px; color:var(--sub); }
+  .rs { display:flex; gap:6px; }
+  .r { flex:1; text-align:center; border:2px dashed #d3c6af; border-radius:14px; padding:8px 4px; font-size:12px; color:var(--sub); }
+  .r .ic { font-size:20px; display:block; margin:0 auto 2px; color:var(--ink); }
+  .r.on { border:2px solid var(--red); background:#fff; color:var(--red); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; }
+  .badge { display:flex; gap:12px; align-items:center; background:#fff1c2; border-radius:20px; padding:10px 14px; }
+  .medal { width:56px; height:56px; border-radius:28px; flex:none; display:grid; place-items:center; background:radial-gradient(circle,#fff 0 52%, transparent 53%), conic-gradient(#e3b04b,#ffe68a,#e3b04b,#d9a43a,#e3b04b); color:var(--btn); font-size:24px; position:relative; }
+  .medal em { position:absolute; bottom:-4px; right:-4px; background:var(--ink); color:#fff; font-style:normal; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:11px; border-radius:8px; padding:1px 6px; }
+  .badge b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:17px; display:block; }
+  .badge span { font-size:12px; color:#6b4f00; }
+
+  /* ⑤ 앨범 */
+  .sum { display:flex; gap:8px; margin:2px 0 10px; }
+  .sum div { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:8px; text-align:center; font-size:12px; color:var(--sub); }
+  .sum b { display:block; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:18px; color:var(--ink); }
+  .tabs { display:flex; gap:6px; margin-bottom:8px; }
+  .st { flex:1; min-height:44px; border-radius:12px 12px 4px 4px; display:grid; place-items:center; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:14px; background:var(--surface); border:1px solid var(--line); color:var(--sub); }
+  .st.on { background:var(--kraft); border-color:#ede4d3; color:var(--ink); }
+  .album { background:var(--kraft); border-radius:6px 6px 18px 18px; padding:12px 12px 14px; }
+  .album .head { display:flex; justify-content:space-between; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:14px; margin-bottom:8px; color:#1c1b17; }
+  .agrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px 8px; }
+  .slot { aspect-ratio:1; border:2px dashed #d3c6af; border-radius:20px; display:grid; place-items:center; position:relative; background:rgba(255,248,236,.35); }
+  .slot img { width:74%; height:74%; }
+  .slot.empty::after { content:"?"; position:absolute; font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400; font-size:24px; color:#5f5a4e; }
+  .slot.n { border:none; background:none; }
+  .slot.n img, .slot.h img { width:96%; height:96%; }
+  .slot.h { border:none; background:var(--holo); box-shadow:0 0 0 3px #fff, 0 3px 6px rgba(80,40,90,.2); }
+  .slot.new::before { content:"NEW"; position:absolute; top:-8px; right:-6px; background:var(--btn); color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:11px; padding:2px 7px; border-radius:8px; z-index:1; }
+  .nm { text-align:center; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; margin-top:3px; color:#1c1b17; }
+  .nm.off { color:#5f5a4e; font-family:"Noto Sans KR",system-ui,sans-serif; font-size:12px; }
+
+  /* ⑥ 뱃지·책장 */
+  .bsec { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:15px; margin:10px 0 6px; display:flex; justify-content:space-between; }
+  .bsec small { font-family:"Noto Sans KR",system-ui,sans-serif; font-size:12px; color:var(--sub); }
+  .medals { display:flex; gap:8px; }
+  .md { flex:1; text-align:center; font-size:12px; color:var(--sub); }
+  .md .medal { margin:0 auto 4px; width:58px; height:58px; }
+  .md .medal img { width:40px; height:40px; }
+  .md b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700;  font-size:12px; color:var(--ink); display:block; }
+  .md.off .medal { background:radial-gradient(circle,#f3ecdd 0 52%, transparent 53%), conic-gradient(#ddd3c0,#ddd3c0); color:#a89f8b; }
+  .md.off .medal img { filter:grayscale(1); opacity:.4; }
+  .shelf { display:flex; gap:10px; align-items:flex-end; background:linear-gradient(transparent 86%, #b7875a 86%); padding:0 10px 10px; height:126px; border-radius:6px; }
+  .bk { width:64px; height:104px; border-radius:6px 10px 10px 6px; position:relative; display:flex; flex-direction:column; justify-content:flex-end; padding:8px 6px; color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; box-shadow:inset 6px 0 0 rgba(0,0,0,.12); }
+  .bk b { font-weight:400; font-size:16px; }
+  .bk span { font-family:"Noto Sans KR",system-ui,sans-serif; font-size:12px; line-height:1.3; color:#fff; }
+  .bk.y26 { background:#7a5a3a; }
+  .bk.y27 { background:var(--btn); height:96px; }
+  .shelf p { flex:1; font-size:12px; color:var(--sub); line-height:1.5; align-self:center; }
+
+  /* ⑦ 알림 */
+  .lock { background-color:#2f3140; background-image:linear-gradient(170deg,#24324a,#3b2f3a 60%,#4a3a2e); color:#fff; }
+  .lock .status { color:#cfd6e2; }
+  .clock { text-align:center; margin-top:40px; }
+  .clock b { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:64px; display:block; line-height:1; }
+  .clock span { font-size:14px; color:#d9dee8; }
+  .notis { margin:36px 14px 0; display:flex; flex-direction:column; gap:10px; }
+  .nt { background:rgba(255,255,255,.92); color:var(--ink); border-radius:20px; padding:10px 14px; display:flex; gap:10px; }
+  .nt .app { width:36px; height:36px; border-radius:10px; background:var(--bg); flex:none; display:grid; place-items:center; }
+  .nt .app img { width:30px; height:30px; }
+  .nt .t { flex:1; }
+  .nt .h { display:flex; justify-content:space-between; font-size:12px; color:var(--sub); }
+  .nt b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:15px; display:block; margin-top:1px; }
+  .nt p { font-size:13px; line-height:1.4; color:#3d3a33; }
+  .rule { position:absolute; left:14px; right:14px; bottom:22px; background:rgba(0,0,0,.35); border-radius:16px; padding:10px 14px; font-size:12px; color:#e6e1d6; line-height:1.5; }
+  .rule b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  color:#fff; }
+  /* v9 */
+  .phone.long { height:1110px; }
+  .first { background:var(--surface); border:2px solid var(--ink); border-radius:22px; padding:12px 14px; }
+  .first .lab { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:14px; color:var(--red); margin-bottom:6px; }
+  .fr { display:flex; gap:12px; align-items:center; }
+  .fr img { width:64px; height:64px; flex:none; }
+  .fr b { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:20px; display:block; }
+  .fr span { font-size:13px; color:var(--sub); line-height:1.4; }
+  .howto { display:flex; gap:6px; margin-top:10px; }
+  .howto span { flex:1; font-size:12px; background:var(--bg); border-radius:12px; padding:8px 6px; text-align:center; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; }
+  .howto i { font-style:normal; display:inline-grid; place-items:center; width:18px; height:18px; border-radius:9px; background:var(--ink); color:#fff; font-size:11px; margin-right:4px; }
+  .hint { margin-top:12px; display:flex; gap:8px; align-items:center; font-size:13px; color:var(--sub); background:#ffe3ec; border-radius:14px; padding:10px 12px; }
+  .hint .ic { color:var(--red); font-size:18px; flex:none; }
+  .emptybox { display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:12px 14px; margin-top:12px; }
+  .emptybox img { width:60px; height:60px; flex:none; }
+  .emptybox b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:16px; display:block; }
+  .emptybox span { font-size:13px; color:var(--sub); line-height:1.45; }
+  .cta2 { margin-top:12px; height:52px; border-radius:26px; background:var(--btn); color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:17px; display:grid; place-items:center;  }
+  .intro { font-size:14px; line-height:1.6; margin-top:10px; color:#3d3a33; }
+  .cal { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+  .cal .m { height:44px; border-radius:12px; background:var(--surface); border:1px solid var(--line); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:14px; color:var(--sub); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; position:relative; }
+  .cal .m i { width:18px; height:5px; border-radius:3px; background:transparent; }
+  .cal .m.s { color:var(--ink); } .cal .m.s i { background:#9fc9a6; }
+  .cal .m.l { color:var(--ink); } .cal .m.l i { background:#e8a16b; }
+  .cal .m.p { background:var(--holo); border:2px solid #fff; color:#3b2a4a; } .cal .m.p i { background:#3b2a4a; }
+  .cal .m.now::after { content:"지금"; position:absolute; top:-9px; background:var(--ink); color:#fff; font-size:10px; padding:1px 6px; border-radius:7px; }
+  .calsum { font-size:13px; margin:8px 0 12px; line-height:1.5; }
+  .calsum b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:15px; }
+  .legend2 { display:block; font-size:12px; color:var(--sub); margin-top:2px; }
+  .legend2 i { display:inline-block; width:14px; height:5px; border-radius:3px; margin:0 3px 0 8px; vertical-align:2px; }
+  .legend2 i:first-child { margin-left:0; }
+  .legend2 i.p { background:linear-gradient(90deg,#ff9ed6,#8fd7ff,#b8f59b); } .legend2 i.s { background:#9fc9a6; } .legend2 i.l { background:#e8a16b; }
+  .pick { list-style:none; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:8px 14px; }
+  .pick li { display:flex; gap:8px; align-items:center; font-size:14px; padding:6px 0; }
+  .pick .ic { color:#2ba35b; font-size:18px; flex:none; }
+  .origin { display:flex; gap:12px; align-items:center; background:var(--winter); border-radius:20px; padding:12px 14px; }
+  .origin .map { width:48px; height:48px; border-radius:24px; background:#fff; color:var(--winter-ink); display:grid; place-items:center; font-size:22px; flex:none; }
+  .origin .t { flex:1; }
+  .origin b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:16px; display:block; }
+  .origin span { font-size:12px; color:var(--winter-ink); line-height:1.4; }
+  .origin .buy { height:40px; padding:0 12px; border-radius:20px; background:var(--ink); color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; display:grid; place-items:center; white-space:nowrap; }
+  .sealline { display:flex; gap:10px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:10px 14px; }
+  .sealline .sw { width:28px; height:28px; border-radius:9px; background:var(--holo); border:2px solid #fff; box-shadow:0 0 0 1px #d4c3e6; flex:none; }
+  .sealline b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:15px; display:block; }
+  .sealline span { font-size:12px; color:var(--sub); }
+  .chunk { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:19px; margin:20px 0 8px; padding-top:14px; border-top:6px solid #f1e7d6; }
+  .note2 { font-size:12px; color:var(--sub); margin-top:6px; }
+  .buybox { background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .buybox .bh { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:15px; padding:12px 14px 2px; }
+  .pick2 { list-style:none; padding:4px 14px 8px; }
+  .pick2 li { display:flex; gap:8px; align-items:center; font-size:14px; padding:5px 0; }
+  .pick2 .ic { color:#2ba35b; font-size:18px; flex:none; }
+  .buybox .buy { height:40px; padding:0 12px; border-radius:20px; background:var(--ink); color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; display:grid; place-items:center; white-space:nowrap; }
+  /* v10 */
+  .row { flex-wrap:nowrap; }
+  .skip { position:absolute; right:14px; top:34px; height:44px; padding:0 12px; display:grid; place-items:center; font-size:14px; color:var(--sub); }
+  .ostage { height:320px; margin:52px 18px 0; border-radius:28px; padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+  .ost { display:flex; gap:6px; width:270px; }
+  .ost .r { background:var(--surface); }
+  .arrowd { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:14px; color:var(--red); }
+  .goldseal { width:110px; height:110px; border-radius:24px; padding:10px; background:#fff8ec; box-shadow:0 0 0 4px var(--gold), 0 6px 12px rgba(120,80,10,.2); transform:rotate(-4deg); }
+  .goldseal img { width:100%; height:100%; }
+  .otxt { padding:22px 26px 0; }
+  .step { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; color:var(--red); }
+  .otxt h2 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:25px; line-height:1.3; margin:4px 0 8px; }
+  .otxt p { font-size:14px; line-height:1.6; color:#3d3a33; }
+  .otxt p b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  color:var(--ink); }
+  .dots { position:absolute; left:0; right:0; bottom:92px; display:flex; justify-content:center; gap:6px; }
+  .dots i { width:8px; height:8px; border-radius:4px; background:#d8ccb3; }
+  .dots i.on { width:22px; background:var(--ink); }
+  .cta.dark { background:var(--ink); box-shadow:0 4px 0 #000; }
+  .shelf.mini { height:96px; width:230px; justify-content:center; background:linear-gradient(transparent 84%, #b7875a 84%); }
+  .shelf.mini .bk { height:80px; width:56px; }
+  .login { display:flex; flex-direction:column; align-items:center; padding-top:90px; }
+  .hero-q { width:170px; height:170px; }
+  .brand { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400; font-size:36px; margin-top:8px; }
+  .tag { font-size:15px; color:var(--sub); margin-top:4px; }
+  .why { margin-top:26px; font-size:13px; color:var(--sub); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px 14px; text-align:center; width:300px; }
+  .loginbar { position:absolute; left:18px; right:18px; bottom:20px; }
+  .age { display:flex; align-items:center; gap:10px; font-size:14px; min-height:44px; }
+  .box { width:24px; height:24px; border-radius:7px; border:2px solid var(--ink); display:grid; place-items:center; }
+  .box.on { background:var(--ink); color:#fff; font-size:16px; }
+  .gbtn { height:56px; border-radius:28px; background:#fff; border:1.5px solid var(--ink); display:flex; align-items:center; justify-content:center; gap:10px; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:18px; margin-top:8px; }
+  .g { width:28px; height:28px; border-radius:14px; border:2px solid var(--ink); display:grid; place-items:center; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:15px; }
+  .later { text-align:center; font-size:14px; color:var(--sub); height:44px; display:grid; place-items:center; text-decoration:underline; }
+  .big2 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:24px; line-height:1.3; margin:2px 0 10px; }
+  .rec { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:10px 14px; }
+  .kv { display:flex; justify-content:space-between; font-size:14px; padding:3px 0; }
+  .kv span { color:var(--sub); }
+  .kv b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  }
+  .lock2 { font-size:12px; color:var(--sub); margin-top:4px; display:flex; gap:4px; align-items:center; }
+  .picks { display:flex; gap:8px; }
+  .pk { flex:1; background:var(--surface); border:2px solid var(--line); border-radius:18px; padding:8px; text-align:center; }
+  .pk img { width:44px; height:44px; margin:0 auto 2px; }
+  .pk b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:14px; display:block; }
+  .pk span { font-size:12px; color:var(--sub); }
+  .pk.sel { border-color:var(--ink); background:#fff; }
+  .pk.more { display:grid; place-items:center; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:14px; color:var(--sub); border-style:dashed; }
+  .routes { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .rt { background:var(--surface); border:2px solid var(--line); border-radius:16px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-height:52px; }
+  .rt .ic { font-size:20px; flex:none; }
+  .rt b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:14px; display:block; }
+  .rt span { font-size:12px; color:var(--sub); }
+  .rt span.new { color:#2ba35b; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; }
+  .rt.sel { border-color:var(--ink); background:#fff; }
+  .rt.dis { opacity:.55; }
+  .preview2 { margin-top:12px; background:#fff1c2; border-radius:14px; padding:10px 14px; font-size:14px; display:flex; gap:10px; align-items:center; }
+  .preview2 b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  }
+  .ph { width:24px; height:24px; border-radius:8px; background:var(--holo); border:2px solid #fff; box-shadow:0 0 0 1px #d4c3e6; flex:none; }
+  .dim { opacity:.35; }
+  .sheet { position:absolute; left:0; right:0; bottom:0; background:var(--surface); border-radius:26px 26px 0 0; box-shadow:0 -6px 20px rgba(0,0,0,.15); padding:10px 20px 22px; text-align:center; }
+  .grab { width:40px; height:5px; border-radius:3px; background:#d8ccb3; margin:0 auto 10px; }
+  .sheet img { width:72px; height:72px; margin:0 auto; }
+  .sheet h3 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:20px; margin-top:6px; }
+  .sheet p { font-size:13px; color:var(--sub); line-height:1.5; margin:4px 0 10px; }
+  .cal.mini2 .m { height:34px; font-size:12px; }
+  .two { display:flex; gap:8px; margin-top:12px; }
+  .sub2 { height:52px; padding:0 16px; border-radius:26px; border:1.5px solid var(--ink); display:flex; align-items:center; gap:6px; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:15px; }
+  .sub2 .ic { color:var(--red); }
+  .main2 { flex:1; height:52px; border-radius:26px; background:var(--btn); color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:16px; display:grid; place-items:center;  }
+  .filters { display:flex; gap:6px; overflow:hidden; margin-bottom:10px; }
+  .filters span { flex:none; height:36px; padding:0 12px; border-radius:18px; background:var(--surface); border:1px solid var(--line); font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; display:grid; place-items:center; }
+  .filters span.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .th { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:var(--bg); flex:none; }
+  .th img { width:36px; height:36px; }
+  .th.holo { background:var(--holo); }
+  .fav { color:var(--red); font-size:13px; }
+  .li .pips { margin:0; }
+  .grp { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; color:var(--sub); margin:12px 2px 6px; }
+  .sw2 { width:52px; height:32px; border-radius:16px; background:#cfc6b4; position:relative; flex:none; }
+  .sw2::after { content:""; position:absolute; left:3px; top:3px; width:26px; height:26px; border-radius:13px; background:#fff; }
+  .sw2.on { background:#2ba35b; } .sw2.on::after { left:auto; right:3px; }
+  .danger { margin-top:18px; text-align:center; font-size:13px; color:var(--red); text-decoration:underline; height:44px; display:grid; place-items:center; }
+  .adtag { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:11px; background:#efe6d3; color:#1c1b17; border-radius:6px; padding:2px 7px; }
+  .mocknote { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 10px; }
+  .seller { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:12px 14px; margin-bottom:10px; }
+  .sh { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+  .sh img { width:44px; height:44px; }
+  .sh b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:16px; display:block; }
+  .sh span { font-size:12px; color:var(--sub); }
+  .prod { display:flex; justify-content:space-between; font-size:14px; padding:6px 0; border-top:1px solid var(--line); }
+  .prod b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  }
+  .code { margin-top:6px; font-size:12px; background:#fff1c2; border-radius:10px; padding:6px 10px; }
+  .map { position:relative; height:470px; background:#e9efe2; overflow:hidden; }
+  .road { position:absolute; background:#fff; }
+  .r1 { left:-20px; right:-20px; top:220px; height:22px; transform:rotate(-12deg); }
+  .r2 { top:-20px; bottom:-20px; left:150px; width:18px; transform:rotate(8deg); }
+  .r3 { left:-20px; right:-20px; top:360px; height:14px; transform:rotate(6deg); }
+  .pin { position:absolute; font-size:34px; color:var(--ink); }
+  .pin.ad { color:var(--btn); font-size:42px; }
+  .p1 { left:70px; top:170px; } .p2 { left:250px; top:300px; } .p3 { left:190px; top:120px; }
+  .maptop { position:absolute; left:18px; right:18px; top:30px; }
+  .mapsheet { position:absolute; left:0; right:0; bottom:0; top:470px; background:var(--surface); border-radius:26px 26px 0 0; padding:10px 18px; }
+  .store { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .store .t { flex:1; }
+  .store b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:15px; }
+  .store .t span { display:block; font-size:12px; color:var(--sub); }
+  .store .t span.adtag { display:inline-block; color:#1c1b17; margin-left:4px; }
+  .cnt { font-size:12px; color:#2ba35b; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; }
+  .store.ad { background:#fff7f0; margin:0 -18px; padding:10px 18px; }
+  .spon { text-align:center; background:var(--winter); border-radius:26px; padding:20px 16px; margin:6px 0 12px; }
+  .medal.big { width:120px; height:120px; border-radius:60px; margin:0 auto; }
+  .medal.big img { width:80px; height:80px; }
+  .spon h3 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:22px; margin-top:10px; }
+  .spon p { font-size:13px; color:var(--winter-ink); margin-top:4px; }
+  .by { margin-top:10px; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; background:#fff; border-radius:10px; display:inline-block; padding:4px 12px; }
+  .perk { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px 14px; }
+  .perk b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:15px; display:block; }
+  .perk span { font-size:13px; color:var(--sub); }
+
+  /* ── 디자인 시스템 v1 (2026-11-11): 크림 · 딥그린 제목·탭바 · 검정 알약 버튼 · 노랑 포인트 ── */
+  :root { --green:#0e5236; --on-green:#cfe3d6; --yellow:#ffe68a; --muted:#5f5a4e; --line-soft:#f1e9da; --dash:#d3c6af;
+    --display:"Bagel Fat One","Noto Sans KR",sans-serif; --sans:"Noto Sans KR",system-ui,sans-serif; --num:"Space Grotesk","Noto Sans KR",sans-serif; }
+  body { font-family:var(--sans); }
+  h1 { font-family:var(--display); font-weight:400; color:var(--green); }
+  .body { padding-left:20px; padding-right:20px; }
+  /* 화면 제목은 딥그린 */
+  .top h2, .dhead h3, .big, .logo, .ob h2, .obt, .title { color:var(--green); line-height:1.18; }
+  /* 주 버튼: 검정 알약 58px */
+  .cta, .cta2, .barfix .main, .main2 { height:58px; border-radius:29px; background:var(--ink); color:#fff8ec; font-family:var(--sans); font-weight:800; font-size:16px; box-shadow:none; }
+  .cta { left:20px; right:20px; bottom:28px; }
+  .barfix { padding:12px 20px 28px; }
+  /* 보조 버튼: 흰 바탕 + 2px 잉크 테두리 */
+  .cta.dark { background:var(--ink); box-shadow:none; }
+  .barfix .sub, .sub2 {height:58px; border-radius:29px; background:#fff; color:var(--ink); border:2px solid var(--ink); font-family:var(--sans); font-weight:800; font-size:16px; box-shadow:none; }
+  .ghost { font-family:var(--sans); font-weight:700; font-size:14px; color:var(--muted); min-height:44px; }
+  /* 하단 탭바: 딥그린 84px, 가운데 노랑 원 */
+  .tabbar { height:84px; background:var(--green); border-top:none; border-radius:28px 28px 0 0; padding-top:10px; }
+  .tab, .tab.on, .tab.mid { font-family:var(--sans); font-size:13px; line-height:18px; font-weight:500; color:var(--on-green); }
+  .tab.on { color:var(--yellow); font-weight:800; }
+  .tab i { height:30px; line-height:30px; display:grid; place-items:center; margin-bottom:4px; font-size:22px; }
+  .tab.mid { color:var(--yellow); font-weight:800; }
+  .tab.mid i { width:64px; height:64px; border-radius:32px; background:var(--yellow); color:var(--ink); border:5px solid #fff8ec; box-shadow:none; margin:-44px auto 4px; font-size:26px; }
+  /* 카드와 타일 */
+  .tile, .list, .box, .next { border-radius:20px; }
+  .tile { box-shadow:0 4px 10px rgba(28,27,23,.08); }
+  .hero, .badge, .rhero { border-radius:26px; }
+  /* 강조 카드: 딥그린 + 노랑 버튼 */
+  .trend { background:var(--green); }
+  .trend .pic { background:rgba(255,248,236,.14); }
+  .trend .lab { color:var(--yellow); }
+  .trend span { color:var(--on-green); }
+  .trend .src { color:var(--on-green); opacity:.8; }
+  .trend .go { background:var(--yellow); color:var(--ink); font-weight:800; min-height:44px; border-radius:22px; }
+  /* 칩: 선택 = 잉크 */
+  .chip { border-radius:13px; }
+  /* 씰 3단계 막대 16×4 */
+  .pips i { width:16px; height:4px; border-radius:2px; background:#e4daca; }
+  .pips i.n { background:var(--ink); } .pips i.h { background:var(--holo); } .pips i.g { background:var(--gold); }
+  /* 씰 앨범 판: 세이지 */
+  .album { border-radius:26px; }
+  .slot { border-color:var(--dash); background:rgba(255,255,255,.5); }
+  .st.on { background:var(--ink); color:#fff8ec; border-color:var(--ink); }
+  .r.on { border-color:#2ba35b; color:#2ba35b; }
+  /* 숫자 */
+  .clock b, .sum b { font-family:var(--num); font-weight:700; }
+  .lock { background:#14301f; background-image:none; }
+  .heart { color:#d2416a; }
+  /* 눌림·포커스 */
+  .cta:active, .main:active, .main2:active, .sub:active, .sub2:active { transform:scale(.97); transition:transform .12s; }
+  :focus-visible { outline:3px solid var(--green); outline-offset:2px; }
+  .pin.ad { color:#e8553e; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+<symbol id="i-album" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9.5 8.5h5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.5l2.2 10.5h10l2-7.5H6.6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+<symbol id="i-dish" viewBox="0 0 24 24"><path d="M3.5 14.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M12 6v3M9 9.5h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4z"/><path d="M3.5 8 12 12l8.5-4M12 12v9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.2 3.6-8.3.9 1.7 1.5 2.6 2.7 3.1.2-2.6 1.4-4.6 3.2-6.1-.1 3.6 3.5 5.9 3.5 11.1C18.5 18.4 15.9 21 12 21z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3.5 16.5 9.5 10.5l4 4 7-7"/><path d="M15 7.5h5.5V13"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10.5h16v5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 15.5z"/><path d="M2.5 10.5h19M9 7c0-1 .8-1.5.8-2.5M14 7c0-1 .8-1.5.8-2.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 3.5 10.5 9M15.5 3.5 13.5 9"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.3 5.5-1.3 8 .5v14c-2.5-1.8-5-1.8-8-.5z"/><path d="M20 5.5c-3-1.3-5.5-1.3-8 .5v14c2.5-1.8 5-1.8 8-.5z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.9 5 2.5 6.6 7.5 9.5-5 2.9-6.6 4.5-7.5 9.5-.9-5-2.5-6.6-7.5-9.5 5-2.9 6.6-4.5 7.5-9.5z"/></symbol>
+</defs></svg>
+
+<h1>제철도감 시안 v10 · 남은 화면</h1>
+<div class="note">첫 실행 안내 3·4장(새 규칙), 로그인, 인증 확인(XP 제거·도장 표기), 인증 거절(제철 아님), 이번 달 전체 보기, 설정, 목업 3종(산지 직거래 · 지도 · 스폰서 뱃지). 시연 날짜 1월 20일. 2026-11-11</div>
+
+<div class="row">
+
+<!-- 안내 3 -->
+<div class="col"><b>S-00 안내 3/4 · 도장과 금테</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="skip">건너뛰기</div>
+  <div class="ostage" style="background:#fff2c9">
+    <div class="ost">
+      <div class="r on"><svg class="ic"><use href="#i-cart"/></svg>마트</div>
+      <div class="r on"><svg class="ic"><use href="#i-dish"/></svg>식당</div>
+      <div class="r on"><svg class="ic"><use href="#i-box"/></svg>온라인</div>
+      <div class="r"><svg class="ic"><use href="#i-pin"/></svg>산지</div>
+    </div>
+    <div class="arrowd">4칸 다 채우면</div>
+    <div class="goldseal"><img class="seal" src="../assets/png/food_gizzard_shad.png" alt=""></div>
+  </div>
+  <div class="otxt">
+    
+    <h2>다른 곳에서 먹으면<br>도장 하나 더</h2>
+    <p>마트 · 동네 식당 · 온라인 · 산지, 먹은 곳마다 <b>경로 도장</b>을 찍어요. 4칸을 다 채우면 <b>금테 씰</b>. 산지 도장은 영수증으로만 받아요.</p>
+  </div>
+  <div class="dots"><i></i><i></i><i class="on"></i><i></i></div>
+  <div class="cta">다음</div>
+</div></div>
+
+<!-- 안내 4 -->
+<div class="col"><b>S-00 안내 4/4 · 뱃지와 앨범</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="ostage" style="background:var(--winter)">
+    <div class="medals" style="width:270px">
+      <div class="md"><div class="medal"><svg class="ic fill"><use href="#i-flame"/></svg></div><b>연속</b></div>
+      <div class="md"><div class="medal"><img class="seal" src="../assets/png/food_oyster.png" alt=""><em>×2</em></div><b>굴 마스터</b></div>
+      <div class="md"><div class="medal"><img class="seal" src="../assets/png/mascot_winter.png" alt=""></div><b>겨울 완성</b></div>
+    </div>
+    <div class="shelf mini"><div class="bk y26"><b>2026</b></div><div class="bk y27"><b>2027</b></div></div>
+  </div>
+  <div class="otxt">
+    
+    <h2>꾸준히 먹으면 뱃지,<br>해마다 새 앨범</h2>
+    <p>주 1번이면 <b>연속 뱃지</b>, 한 음식 씰을 다 모으면 <b>마스터</b>. 1월 1일엔 새 앨범이 열리고 지난 앨범은 책장에 남아요.</p>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i class="on"></i></div>
+  <div class="cta dark">시작하기</div>
+</div></div>
+
+<!-- 로그인 -->
+<div class="col"><b>S-01 로그인</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="login">
+    <img class="seal hero-q" src="../assets/png/mascot_base.png" alt="제철이">
+    <div class="brand">제철도감</div>
+    <p class="tag">제철 음식 먹고, 띠부씰 모으기</p>
+    <div class="why">로그인하면 씰 앨범·뱃지·찜이 내 계정에 저장돼요</div>
+  </div>
+  <div class="loginbar">
+    <label class="age"><span class="box on"><svg class="ic"><use href="#i-check"/></svg></span>만 14세 이상이에요</label>
+    <div class="gbtn"><span class="g">G</span>구글로 시작하기</div>
+    <div class="later">로그인 없이 둘러보기</div>
+  </div>
+</div></div>
+
+<!-- 인증 확인 v2 -->
+<div class="col"><b>S-05 인증 확인 (도장 표기)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="back"><span>← 다시 찍기</span></div>
+    <div class="big2">영수증 읽었어요!<br>뭐 드셨어요?</div>
+    <div class="rec">
+      <div class="kv"><span>가게</span><b>동네마트 신촌점</b></div>
+      <div class="kv"><span>결제일</span><b>1월 20일</b></div>
+      <div class="lock2"><svg class="ic"><use href="#i-lock"/></svg>읽은 내용은 고칠 수 없어요</div>
+    </div>
+    <div class="sec">음식 <small>영수증에서 찾았어요</small></div>
+    <div class="picks">
+      <div class="pk sel"><img class="seal" src="../assets/png/food_bomdong.png" alt=""><b>봄동</b><span>절정</span></div>
+      <div class="pk"><img class="seal" src="../assets/png/food_tangerine.png" alt=""><b>귤</b><span>절정</span></div>
+      <div class="pk more">다른 음식</div>
+    </div>
+    <div class="sec">어디서? <small>새 도장이면 표시돼요</small></div>
+    <div class="routes">
+      <div class="rt sel"><svg class="ic"><use href="#i-cart"/></svg><div><b>마트</b><span class="new">새 도장</span></div></div>
+      <div class="rt"><svg class="ic"><use href="#i-dish"/></svg><div><b>동네 식당</b><span class="new">새 도장</span></div></div>
+      <div class="rt"><svg class="ic"><use href="#i-box"/></svg><div><b>온라인 주문</b><span class="new">새 도장</span></div></div>
+      <div class="rt dis"><svg class="ic"><use href="#i-pin"/></svg><div><b>산지 방문</b><span>산지 영수증만</span></div></div>
+    </div>
+    <div class="preview2"><div class="ph"></div><span>봄동 <b>홀로그램 씰</b> + 마트 도장</span></div>
+  </div>
+  <div class="cta">인증하기</div>
+</div></div>
+
+<!-- 거절 -->
+<div class="col"><b>S-05 거절 · 제철이 아님</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body dim">
+    <div class="back"><span>← 다시 찍기</span></div>
+    <div class="big2">영수증 읽었어요!<br>뭐 드셨어요?</div>
+  </div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <img class="seal" src="../assets/png/food_watermelon.png" alt="">
+    <h3>수박은 1월이 제철이 아니에요</h3>
+    <p>6~8월이 제철, 7월이 제일 맛있어요. 찜해 두면 철이 오면 알려 드릴게요.</p>
+    <div class="cal mini2">
+      <div class="m"><i></i>1</div><div class="m"><i></i>2</div><div class="m"><i></i>3</div><div class="m"><i></i>4</div><div class="m"><i></i>5</div><div class="m s"><i></i>6</div>
+      <div class="m p"><i></i>7</div><div class="m l"><i></i>8</div><div class="m"><i></i>9</div><div class="m"><i></i>10</div><div class="m"><i></i>11</div><div class="m"><i></i>12</div>
+    </div>
+    <div class="two"><div class="sub2"><svg class="ic"><use href="#i-heart"/></svg>찜하기</div><div class="main2">다른 음식 고르기</div></div>
+  </div>
+</div></div>
+
+</div>
+<div class="row">
+
+<!-- 전체 보기 -->
+<div class="col"><b>S-02 › 1월 제철 전체 보기</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="back"><span>← 홈</span></div>
+    <div class="big2" style="margin-bottom:4px">1월 제철 8종</div>
+    <div class="filters"><span class="on">전체</span><span>과일</span><span>채소·나물</span><span>생선</span><span>조개·해산물</span></div>
+    <div class="list">
+      <div class="li"><div class="th holo"><img class="seal" src="../assets/png/food_bomdong.png" alt=""></div><div class="t"><b>봄동</b><span>절정 · 3월까지</span></div><div class="pips"><i></i><i></i><i></i></div></div>
+      <div class="li"><div class="th holo"><img class="seal" src="../assets/png/food_oyster.png" alt=""></div><div class="t"><b>굴</b><span>절정 · 3월까지</span></div><div class="pips"><i class="n"></i><i></i><i></i></div></div>
+      <div class="li"><div class="th holo"><img class="seal" src="../assets/png/food_snow_crab.png" alt=""></div><div class="t"><b>대게</b><span>절정 · 5월까지</span></div><div class="pips"><i></i><i></i><i></i></div></div>
+      <div class="li"><div class="th holo"><img class="seal" src="../assets/png/food_yellowtail.png" alt=""></div><div class="t"><b>방어</b><span>절정 · 2월까지</span></div><div class="pips"><i></i><i></i><i></i></div></div>
+      <div class="li"><div class="th holo"><img class="seal" src="../assets/png/food_cockle.png" alt=""></div><div class="t"><b>꼬막</b><span>절정 · 3월까지</span></div><div class="pips"><i></i><i></i><i></i></div></div>
+      <div class="li"><div class="th"><img class="seal" src="../assets/png/food_hallabong.png" alt=""></div><div class="t"><b>한라봉 <span class="fav"><svg class="ic fill"><use href="#i-heart"/></svg></span></b><span>곧 절정 · 2월</span></div><div class="pips"><i></i><i></i><i></i></div></div>
+      <div class="li"><div class="th"><img class="seal" src="../assets/png/food_strawberry.png" alt=""></div><div class="t"><b>딸기</b><span>곧 절정 · 2월</span></div><div class="pips"><i></i><i></i><i></i></div></div>
+      <div class="li"><div class="th done"><img class="seal" src="../assets/png/food_tangerine.png" alt=""></div><div class="t"><b>귤</b><span>올해 2/3 단계</span></div><div class="pips"><i class="n"></i><i class="h"></i><i></i></div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 설정 -->
+<div class="col"><b>S-08 설정</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="back"><span>← 씰 앨범</span></div>
+    <div class="big2">설정</div>
+    <div class="grp">내 화면</div>
+    <div class="list">
+      <div class="li"><div class="t"><b>음식 종류 숨기기</b><span>생선 숨김</span></div><svg class="ic chev"><use href="#i-chev"/></svg></div>
+      <div class="li"><div class="t"><b>찜한 음식</b><span>3개</span></div><svg class="ic chev"><use href="#i-chev"/></svg></div>
+    </div>
+    <div class="grp">시연</div>
+    <div class="list">
+      <div class="li"><div class="t"><b>시연 모드</b><span>기준 날짜를 바꾸고 영수증 날짜 검사를 건너뛰어요</span></div><div class="sw2 on"></div></div>
+      <div class="li"><div class="t"><b>기준 날짜</b><span>2027년 1월 20일</span></div><svg class="ic chev"><use href="#i-chev"/></svg></div>
+    </div>
+    <div class="grp">도움</div>
+    <div class="list">
+      <div class="li"><div class="t"><b>사용법 다시 보기</b></div><svg class="ic chev"><use href="#i-chev"/></svg></div>
+      <div class="li"><div class="t"><b>개인정보 처리방침</b></div><svg class="ic chev"><use href="#i-chev"/></svg></div>
+    </div>
+    <div class="grp">계정</div>
+    <div class="list">
+      <div class="li"><div class="t"><b>로그아웃</b><span>구글 계정으로 로그인됨</span></div></div>
+    </div>
+    <div class="danger">계정 삭제</div>
+  </div>
+</div></div>
+
+<!-- 산지 직거래 목업 -->
+<div class="col"><b>S-09 산지 직거래 (목업)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="back"><span>← 봄동</span><span class="adtag">제휴</span></div>
+    <div class="big2">봄동, 산지에서 바로</div>
+    <p class="mocknote">시연용 화면이에요. 판매자와 가격은 예시예요.</p>
+    <div class="seller">
+      <div class="sh"><img class="seal" src="../assets/png/food_bomdong.png" alt=""><div><b>진도 바닷바람 농원</b><span>전남 진도군 · 예시</span></div></div>
+      <div class="prod"><span>봄동 2kg</span><b>12,900원</b></div>
+      <div class="prod"><span>봄동 4kg + 양념장</span><b>21,000원</b></div>
+      <div class="code">제철도감 전용 코드 <b>JECHEOL5</b> · 5% 할인 (예시)</div>
+    </div>
+    <div class="seller">
+      <div class="sh"><img class="seal" src="../assets/png/food_bomdong.png" alt=""><div><b>해남 땅끝 봄동</b><span>전남 해남군 · 예시</span></div></div>
+      <div class="prod"><span>봄동 3kg</span><b>15,500원</b></div>
+    </div>
+    <p class="mocknote">배송·품질·환불은 판매자 책임이에요. 이 링크로 구매하면 제철도감이 수수료를 받을 수 있어요.</p>
+  </div>
+  <div class="cta">판매처로 이동</div>
+</div></div>
+
+<!-- 지도 목업 -->
+<div class="col"><b>S-10 지도 (목업)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="map">
+    <div class="road r1"></div><div class="road r2"></div><div class="road r3"></div>
+    <div class="pin p1"><svg class="ic fill"><use href="#i-pin"/></svg></div>
+    <div class="pin p2"><svg class="ic fill"><use href="#i-pin"/></svg></div>
+    <div class="pin p3 ad"><svg class="ic fill"><use href="#i-pin"/></svg></div>
+    <div class="maptop"><div class="back" style="padding:0"><span>← 봄동</span></div>
+      <div class="filters"><span class="on">봄동</span><span>굴</span><span>방어</span><span>대게</span></div></div>
+  </div>
+  <div class="mapsheet">
+    <div class="grab"></div>
+    <div class="store ad"><div class="t"><b>신촌 겨울밥상 <span class="adtag">광고</span></b><span>봄동 비빔밥 · 도보 6분</span></div><span class="cnt">이번 달 인증 42</span></div>
+    <div class="store"><div class="t"><b>연희동 할머니 밥집</b><span>봄동 겉절이 · 도보 12분</span></div><span class="cnt">인증 17</span></div>
+    <p class="mocknote">시연용 지도예요. 실제 위치를 쓰지 않아요.</p>
+  </div>
+</div></div>
+
+<!-- 스폰서 뱃지 목업 -->
+<div class="col"><b>S-11 스폰서 뱃지 (목업)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="back"><span>← 뱃지</span><span class="adtag">광고</span></div>
+    <div class="spon">
+      <div class="medal big"><img class="seal" src="../assets/png/food_bomdong.png" alt=""></div>
+      <h3>진도 봄동 마스터</h3>
+      <p>올해 봄동 씰 3단계를 모으면 받는 뱃지예요.</p>
+      <div class="by">후원 · 진도군 봄동 작목반 (예시)</div>
+    </div>
+    <div class="perk"><b>후원사 혜택</b><span>진도 봄동 산지 주문 10% 할인 코드 (예시)</span></div>
+    <p class="mocknote">후원은 뱃지 디자인과 혜택에만 붙어요. 씰·뱃지를 받는 조건은 후원과 관계없이 똑같아요. 시연용 화면이에요.</p>
+  </div>
+</div></div>
+
+</div>
+
+</body>
+</html>

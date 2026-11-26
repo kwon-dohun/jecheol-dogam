@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철도감 화면 시안 v2 · 펫 성장</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fcf5ea; --surface:#fff8ec; --ink:#1c1b17; --sub:#5f5a4e; --line:#eadfc9; --accent:#f35242; --autumn:#ffd8b5; --leaf:#4c8d43; --wood:#d9a873; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#e9e1d0; font-family:"Gowun Dodum","Malgun Gothic",system-ui,sans-serif; color:var(--ink); padding:28px; }
+  h1 { font-family:"Jua"; font-weight:400; font-size:24px; margin-bottom:4px; }
+  .note { font-size:13px; color:var(--sub); margin-bottom:22px; }
+  .row { display:flex; gap:28px; align-items:flex-start; }
+  .col > b { display:block; font-size:13px; margin-bottom:8px; }
+  .phone { width:360px; height:740px; background:var(--bg); border-radius:34px; border:6px solid #1c1b17; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  .status { height:26px; font-size:12px; display:flex; justify-content:space-between; padding:6px 20px 0; color:var(--sub); }
+  .body { flex:1; overflow:hidden; padding:6px 18px 0; }
+  img { display:block; }
+  .top { display:flex; justify-content:space-between; align-items:center; height:50px; }
+  .top h2 { font-family:"Jua"; font-weight:400; font-size:24px; }
+  .iconbtn { width:44px; height:44px; border-radius:22px; background:var(--surface); border:1px solid var(--line); display:grid; place-items:center; font-size:18px; }
+  .chip { display:inline-flex; align-items:center; height:28px; padding:0 11px; border-radius:14px; font-size:13px; font-family:"Jua"; }
+  .datechip { background:var(--surface); border:1.5px dashed #b9ab8c; color:var(--sub); height:36px; padding:0 14px; }
+
+  /* 제철이 방 */
+  .room { position:relative; height:250px; margin:10px 0 12px; border-radius:28px; background:linear-gradient(#ffe3c8 0 64%, var(--wood) 64% 100%); overflow:hidden; }
+  .room .window { position:absolute; left:20px; top:18px; width:86px; height:70px; border-radius:12px; background:#cfe7f3; border:5px solid #fff; }
+  .room .leaf { position:absolute; font-size:18px; }
+  .room .pet { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); width:150px; height:150px; }
+  .room .bowl { position:absolute; left:24px; bottom:22px; width:78px; height:34px; background:#fff; border-radius:0 0 40px 40px; box-shadow:inset 0 -6px 0 #eadfc9; }
+  .room .bowl::after { content:"텅"; position:absolute; left:0; right:0; top:4px; text-align:center; font-family:"Jua"; font-size:13px; color:#6e6450; }
+  .bubble { position:absolute; right:14px; top:22px; background:#fff; border-radius:18px; padding:8px 12px 8px 8px; display:flex; align-items:center; gap:6px; font-family:"Jua"; font-size:15px; box-shadow:0 3px 0 #eadfc9; }
+  .bubble img { width:40px; height:40px; }
+  .bubble::after { content:""; position:absolute; left:28px; bottom:-10px; border:6px solid transparent; border-top:8px solid #fff; }
+  .gauges { position:absolute; left:14px; right:14px; bottom:-1px; }
+  .stat { display:flex; gap:10px; align-items:center; margin-bottom:10px; }
+  .stat b { font-family:"Jua"; font-weight:400; font-size:16px; white-space:nowrap; }
+  .meter { flex:1; height:12px; border-radius:6px; background:var(--line); overflow:hidden; }
+  .meter i { display:block; height:100%; border-radius:6px; }
+  .stat small { font-size:12px; color:var(--sub); white-space:nowrap; }
+  .sec { font-family:"Jua"; font-size:15px; margin:12px 0 8px; }
+  .sec small { font-family:"Gowun Dodum"; font-size:12px; color:var(--sub); margin-left:4px; }
+  .menu { display:flex; gap:8px; }
+  .dish { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:8px; text-align:center; min-height:44px; }
+  .dish img { width:50px; height:50px; margin:0 auto 2px; }
+  .dish b { font-family:"Jua"; font-weight:400; font-size:14px; display:block; }
+  .dish span { font-size:12px; color:var(--sub); }
+  .dish.want { border:2px solid var(--accent); }
+
+  .tabbar { height:78px; background:var(--surface); border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:flex-start; padding-top:8px; }
+  .tab { width:84px; text-align:center; font-size:12px; color:var(--sub); }
+  .tab i { display:block; font-style:normal; font-size:22px; line-height:30px; }
+  .tab.on { color:var(--ink); font-family:"Jua"; font-size:13px; }
+  .tab.mid i { width:58px; height:58px; border-radius:29px; background:var(--accent); color:#fff; margin:-28px auto 2px; display:grid; place-items:center; font-size:24px; box-shadow:0 4px 0 #c9402f; border:3px solid #fff; }
+  .tab.mid { color:var(--ink); font-family:"Jua"; font-size:13px; }
+
+  /* 결과: 먹는 장면 */
+  .big { font-family:"Jua"; font-weight:400; font-size:26px; line-height:1.25; text-align:center; margin:10px 0 2px; }
+  .subc { text-align:center; font-size:13px; color:var(--sub); margin-bottom:8px; }
+  .eat { position:relative; height:300px; border-radius:28px; background:radial-gradient(circle at 50% 60%, #fff3e0 0 38%, var(--autumn) 39%); margin-bottom:12px; overflow:hidden; }
+  .eat .pet { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); width:200px; height:200px; }
+  .eat .food { position:absolute; left:52px; top:150px; transform:rotate(-18deg); width:72px; height:72px; filter:drop-shadow(0 3px 2px rgba(0,0,0,.15)); }
+  .nyam { position:absolute; font-family:"Jua"; color:var(--accent); font-size:28px; text-shadow:2px 2px 0 #fff; }
+  .heart { position:absolute; font-size:20px; }
+  .grow { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:12px 14px; }
+  .grow .stat { margin-bottom:6px; }
+  .grow .plus { font-family:"Jua"; color:var(--accent); font-size:15px; }
+  .evo { margin-top:8px; display:flex; align-items:center; gap:8px; font-family:"Jua"; font-size:16px; }
+  .evo img { width:44px; height:44px; }
+  .evo .arr { color:var(--accent); font-size:20px; }
+  .cta { position:absolute; left:18px; right:18px; bottom:62px; height:56px; border-radius:28px; background:var(--accent); color:#fff; font-family:"Jua"; font-size:19px; display:grid; place-items:center; box-shadow:0 4px 0 #c9402f; }
+  .cta.ghost { background:transparent; color:var(--sub); box-shadow:none; height:44px; bottom:12px; font-family:"Gowun Dodum"; font-size:14px; }
+
+  /* 식단표(도감) */
+  .growline { display:flex; justify-content:space-between; align-items:flex-end; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:10px 14px 10px; margin:4px 0 10px; }
+  .gl { text-align:center; font-size:12px; color:var(--sub); width:58px; }
+  .gl img { margin:0 auto 2px; }
+  .gl.done img { opacity:1; }
+  .gl.lock img { filter:grayscale(1) brightness(.3) contrast(.3); opacity:.25; }
+  .gl.now { color:var(--ink); font-family:"Jua"; font-size:12px; }
+  .gl.now img { outline:3px solid var(--accent); border-radius:50%; outline-offset:2px; }
+  .tabs { display:flex; gap:6px; margin-bottom:10px; }
+  .st { flex:1; min-height:44px; border-radius:22px; display:grid; place-items:center; font-family:"Jua"; font-size:14px; background:var(--surface); border:1px solid var(--line); color:var(--sub); }
+  .st.on { background:var(--autumn); border-color:#f2b98a; color:var(--ink); }
+  .table { background:repeating-linear-gradient(45deg,#fff8ec 0 10px,#fbe9d6 10px 20px); border:1px solid var(--line); border-radius:20px; padding:12px; }
+  .table .head { font-family:"Jua"; font-size:14px; display:flex; justify-content:space-between; margin-bottom:8px; }
+  .plates { display:grid; grid-template-columns:repeat(3,1fr); gap:10px 8px; }
+  .plate { aspect-ratio:1; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 7px #f3ead9, 0 2px 0 #e2d5bd; display:grid; place-items:center; }
+  .plate img { width:70%; height:70%; }
+  .plate.empty img { filter:grayscale(1) brightness(.4) contrast(.2); opacity:.2; }
+  .nm { text-align:center; font-family:"Jua"; font-size:13px; margin-top:3px; }
+  .nm.off { color:#6b604c; font-family:"Gowun Dodum"; font-size:12px; }
+</style>
+</head>
+<body>
+<h1>제철도감 시안 v2 · 제철이 키우기</h1>
+<div class="note">컨셉: 내가 제철 음식을 먹으면 제철이도 같이 먹고 자란다. 티어 5단계 = 성장 5단계(철부지 → 진짜 제철이). 도감 = 제철이 식단표. 시연 날짜 10/15. 2026-11-11</div>
+
+<div class="row">
+
+<!-- 홈 -->
+<div class="col"><b>S-02 홈 (제철이 방)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>제철이네</h2><div class="iconbtn" aria-label="지도">🗺</div></div>
+    <span class="chip datechip">시연 날짜 10/15 · 오늘로</span>
+    <div class="room">
+      <div class="window"></div>
+      <span class="leaf" style="left:120px;top:30px">🍂</span><span class="leaf" style="left:46px;top:96px;font-size:14px">🍁</span>
+      <div class="bowl"></div>
+      <img class="pet" src="../assets/png/mascot_autumn.png" alt="제철이">
+      <div class="bubble"><img src="../assets/png/food_gizzard_shad.png" alt="">전어 먹고 싶어…</div>
+    </div>
+    <div class="stat"><b>배부름</b><div class="meter"><i style="width:30%;background:#f2a43c"></i></div><small>이번 달 1 / 4</small></div>
+    <div class="stat"><b>성장</b><div class="meter"><i style="width:36%;background:var(--accent)"></i></div><small>철든 사람 105</small></div>
+    <div class="sec">지금 제철 <small>제철이가 기다려요</small></div>
+    <div class="menu">
+      <div class="dish want"><img src="../assets/png/food_gizzard_shad.png" alt=""><b>전어</b><span>절정</span></div>
+      <div class="dish"><img src="../assets/png/food_chestnut.png" alt=""><b>밤</b><span>막바지</span></div>
+      <div class="dish"><img src="../assets/png/food_apple.png" alt=""><b>사과</b><span>절정</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab on"><i>🏠</i>제철이네</div>
+    <div class="tab mid"><i>🍽</i>먹이기</div>
+    <div class="tab"><i>📋</i>식단표</div>
+  </div>
+</div></div>
+
+<!-- 결과 -->
+<div class="col"><b>S-06 인증 결과 (같이 먹기)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="big">제철이도 전어 먹었어요!</div>
+    <div class="subc">가을 전어는 고소해서 집 나간 제철이도 돌아온대요</div>
+    <div class="eat">
+      <img class="pet" src="../assets/png/mascot_tier2.png" alt="">
+      <img class="food" src="../assets/png/food_gizzard_shad.png" alt="">
+      <span class="nyam" style="left:34px;top:40px;transform:rotate(-12deg)">냠!</span>
+      <span class="nyam" style="right:30px;top:70px;font-size:22px;transform:rotate(10deg)">냠냠</span>
+      <span class="heart" style="right:70px;top:24px">💛</span><span class="heart" style="left:72px;top:150px;font-size:15px">💛</span>
+    </div>
+    <div class="grow">
+      <div class="stat"><b>성장</b><div class="meter"><i style="width:36%;background:var(--accent)"></i></div><span class="plus">+15</span></div>
+      <div class="evo"><img src="../assets/png/mascot_tier1.png" alt=""><span class="arr">➜</span><img src="../assets/png/mascot_tier2.png" alt="">제철이가 철들었어요!</div>
+    </div>
+  </div>
+  <div class="cta">식단표에 적기</div>
+  <div class="cta ghost">제철이네로</div>
+</div></div>
+
+<!-- 식단표 -->
+<div class="col"><b>S-07 식단표 (도감)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>제철이 식단표</h2><div class="iconbtn" aria-label="설정">⚙</div></div>
+    <div class="growline">
+      <div class="gl done"><img src="../assets/png/mascot_tier1.png" width="44" height="44" alt="">철부지</div>
+      <div class="gl now"><img src="../assets/png/mascot_tier2.png" width="50" height="50" alt="">철든 사람</div>
+      <div class="gl lock"><img src="../assets/png/mascot_tier3.png" width="44" height="44" alt="">300 XP</div>
+      <div class="gl lock"><img src="../assets/png/mascot_tier4.png" width="44" height="44" alt="">700 XP</div>
+      <div class="gl lock"><img src="../assets/png/mascot_tier5.png" width="44" height="44" alt="">1500 XP</div>
+    </div>
+    <div class="tabs"><div class="st">봄</div><div class="st">여름</div><div class="st on">가을</div><div class="st">겨울</div><div class="st">지역</div></div>
+    <div class="table">
+      <div class="head"><span>가을 밥상</span><span>2 / 5 그릇</span></div>
+      <div class="plates">
+        <div><div class="plate"><img src="../assets/png/food_gizzard_shad.png" alt=""></div><div class="nm">전어</div></div>
+        <div><div class="plate"><img src="../assets/png/food_persimmon.png" alt=""></div><div class="nm">감</div></div>
+        <div><div class="plate empty"><img src="../assets/png/food_apple.png" alt=""></div><div class="nm off">사과</div></div>
+        <div><div class="plate empty"><img src="../assets/png/food_chestnut.png" alt=""></div><div class="nm off">밤</div></div>
+        <div><div class="plate empty"><img src="../assets/png/food_sweetpotato.png" alt=""></div><div class="nm off">고구마</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><i>🏠</i>제철이네</div>
+    <div class="tab mid"><i>🍽</i>먹이기</div>
+    <div class="tab on"><i>📋</i>식단표</div>
+  </div>
+</div></div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "design/screens-v1.html"
+        ],
+        "createdAt": "2026-11-10T17:35:26.725Z",
+        "reason": "Claude: 폰 프레임(.phone overflow:hidden) 안의 하단 CTA는 의도된 고정 배치, 팝오버 아님"
+      }
+    ]
+  }
+}

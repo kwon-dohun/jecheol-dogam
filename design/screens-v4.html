@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철도감 화면 시안 v4 · 홈 정리</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fcf5ea; --surface:#fff8ec; --ink:#1c1b17; --sub:#5f5a4e; --line:#eadfc9; --accent:#f35242; --red:#c8321f; --autumn:#ffd8b5; --winter:#d6ebfa;
+    --holo:linear-gradient(115deg,#ffd6f0 0%,#c9f0ff 22%,#e8ffc9 40%,#fff1b8 58%,#ffd0e8 76%,#cfd8ff 100%); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#e9e1d0; font-family:"Gowun Dodum","Malgun Gothic",system-ui,sans-serif; color:var(--ink); padding:28px; }
+  h1 { font-family:"Jua"; font-weight:400; font-size:24px; margin-bottom:4px; }
+  .note { font-size:13px; color:var(--sub); margin-bottom:22px; max-width:1100px; }
+  .row { display:flex; gap:28px; align-items:flex-start; }
+  .col > b { display:block; font-size:13px; margin-bottom:8px; }
+  .phone { width:360px; height:740px; background:var(--bg); border-radius:34px; border:6px solid #1c1b17; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  .status { height:26px; font-size:12px; display:flex; justify-content:space-between; padding:6px 20px 0; color:var(--sub); }
+  .body { flex:1; overflow:hidden; padding:2px 18px 0; }
+  img { display:block; }
+  .seal { filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 2px rgba(60,40,10,.22)); }
+
+  .top { display:flex; justify-content:space-between; align-items:center; height:46px; }
+  .top h2 { font-family:"Jua"; font-weight:400; font-size:24px; }
+  .demo { font-size:12px; color:var(--sub); border:1.5px dashed #b9ab8c; border-radius:14px; padding:6px 12px; min-height:32px; display:inline-flex; align-items:center; }
+
+  /* 제철이 한마디 + 오늘의 할 일 */
+  .hero { background:var(--autumn); border-radius:24px; padding:12px 14px 14px; margin:4px 0 14px; }
+  .talk { display:flex; gap:10px; align-items:center; }
+  .talk img { width:64px; height:64px; flex:none; }
+  .talk p { font-family:"Jua"; font-size:17px; line-height:1.35; }
+  .talk small { display:block; font-family:"Gowun Dodum"; font-size:12px; color:#7a4a22; margin-bottom:2px; }
+  .todo { margin-top:10px; background:var(--surface); border-radius:18px; padding:10px 10px 10px 12px; display:flex; align-items:center; gap:12px; }
+  .todo img { width:50px; height:50px; flex:none; }
+  .jg { display:inline-block; background:#fff; color:#7a4a22; font-family:"Jua"; font-size:12px; padding:3px 10px; border-radius:9px; margin-right:6px; }
+  .todo .t { flex:1; }
+  .todo .t b { font-family:"Jua"; font-weight:400; font-size:17px; }
+  .todo .t span { display:block; font-size:12px; color:var(--sub); white-space:nowrap; }
+  .todo .t em { font-style:normal; font-family:"Jua"; color:var(--red); }
+  .eat { height:44px; padding:0 16px; border-radius:22px; background:var(--ink); color:#fff; font-family:"Jua"; font-size:15px; display:grid; place-items:center; white-space:nowrap; }
+
+  .sec { font-family:"Jua"; font-size:16px; display:flex; justify-content:space-between; align-items:baseline; }
+  .legend { font-size:12px; color:var(--sub); margin:2px 0 8px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .tile { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:8px; text-align:center; min-height:92px; }
+  .tile img { width:46px; height:46px; margin:0 auto 2px; }
+  .tile b { font-family:"Jua"; font-weight:400; font-size:14px; display:block; }
+  .tile span { font-size:12px; color:var(--sub); }
+  .tile.holo { background:var(--holo); border:2px solid #fff; box-shadow:0 1px 0 #e0d3e8; }
+  .tile.holo span { color:#3b2a4a; }
+  .tile.last span { color:var(--red); font-family:"Jua"; }
+  .tile.done::after { content:"✓"; position:absolute; right:6px; top:6px; width:26px; height:26px; border-radius:13px; background:#3ab26a; color:#fff; font-size:12px; display:grid; place-items:center; }
+  .tile.done img { opacity:.75; }
+  .meta { font-size:12px; color:var(--sub); margin:10px 2px 0; display:flex; justify-content:space-between; }
+  .next { margin-top:10px; background:var(--winter); border-radius:16px; padding:10px 14px; display:flex; align-items:center; gap:10px; min-height:44px; }
+  .next .ics { display:flex; }
+  .next .ics img { width:32px; height:32px; margin-right:-8px; }
+  .next p { flex:1; font-size:13px; padding-left:8px; }
+  .next p b { font-family:"Jua"; font-weight:400; }
+  .next i { font-style:normal; color:var(--sub); }
+
+  .tabbar { height:78px; background:var(--surface); border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:flex-start; padding-top:8px; }
+  .tab { width:84px; text-align:center; font-size:12px; color:var(--sub); }
+  .tab i { display:block; font-style:normal; font-size:22px; line-height:30px; }
+  .tab.on { color:var(--ink); font-family:"Jua"; font-size:13px; }
+  .tab.mid i { width:58px; height:58px; border-radius:29px; background:var(--accent); color:#fff; margin:-28px auto 2px; display:grid; place-items:center; font-size:24px; box-shadow:0 4px 0 #c9402f; border:3px solid #fff; }
+  .tab.mid { color:var(--ink); font-family:"Jua"; font-size:13px; }
+  .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.15em; }
+  .ic.fill { fill:currentColor; stroke:none; }
+  .ld { display:inline-block; width:8px; height:8px; border-radius:4px; background:#3ab26a; margin-right:6px; vertical-align:1px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+<symbol id="i-album" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9.5 8.5h5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.5l2.2 10.5h10l2-7.5H6.6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+<symbol id="i-dish" viewBox="0 0 24 24"><path d="M3.5 14.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M12 6v3M9 9.5h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4z"/><path d="M3.5 8 12 12l8.5-4M12 12v9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 5-5 3.5 3.5 2.5-2.5 4 4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.2 3.6-8.3.9 1.7 1.5 2.6 2.7 3.1.2-2.6 1.4-4.6 3.2-6.1-.1 3.6 3.5 5.9 3.5 11.1C18.5 18.4 15.9 21 12 21z"/></symbol>
+</defs></svg>
+<h1>제철도감 시안 v4 · 홈 정리 (UX 검토 반영)</h1>
+<div class="note">말풍선 두 개 → 제철이 한마디 하나(절기 + 지금 할 일). 마감 음식에 "먹었어요" 버튼을 바로 붙였다. 이번 달 제철은 그리드 하나로. 홈은 컬러, 회색은 앨범에서만. 오른쪽은 절정이 하나도 없는 달(11월)에도 홈이 버티는지 확인용. 검토 내용: design/ux-review.md · 2026-11-11</div>
+
+<div class="row">
+
+<!-- 10/27 -->
+<div class="col"><b>홈 · 10월 27일</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>제철도감</h2><span class="demo">시연 10/27</span></div>
+    <div class="hero">
+      <div class="talk">
+        <img class="seal" src="../assets/png/mascot_autumn.png" alt="제철이">
+        <p><small><span class="jg">24절기</span>상강 · 첫 서리 내리는 때</small>밤은 이번 주가 마지막이래요!</p>
+      </div>
+      <div class="todo">
+        <img class="seal" src="../assets/png/food_chestnut.png" alt="">
+        <div class="t"><b>밤</b><span><em>D-4</em> · 10/31 마감</span></div>
+        <div class="eat">먹었어요</div>
+      </div>
+    </div>
+    <div class="sec">이번 달 제철 <span style="font-family:'Gowun Dodum';font-size:12px;color:var(--sub)">1 / 6 모음</span></div>
+    <div class="legend">✦ 무지개 칸 = 지금 먹으면 홀로그램 씰</div>
+    <div class="grid">
+      <div class="tile last"><img class="seal" src="../assets/png/food_chestnut.png" alt=""><b>밤</b><span>D-4</span></div>
+      <div class="tile last"><img class="seal" src="../assets/png/food_eel.png" alt=""><b>장어</b><span>D-4</span></div>
+      <div class="tile holo"><img class="seal" src="../assets/png/food_gizzard_shad.png" alt=""><b>전어</b><span>✦ 절정</span></div>
+      <div class="tile holo"><img class="seal" src="../assets/png/food_apple.png" alt=""><b>사과</b><span>✦ 절정</span></div>
+      <div class="tile holo"><img class="seal" src="../assets/png/food_sweetpotato.png" alt=""><b>고구마</b><span>✦ 절정</span></div>
+      <div class="tile done"><img class="seal" src="../assets/png/food_persimmon.png" alt=""><b>감</b><span>모음</span></div>
+    </div>
+    <div class="meta"><span><i class="ld"></i>오늘 528명이 씰을 받았어요</span></div>
+    <div class="next">
+      <div class="ics"><img class="seal" src="../assets/png/food_oyster.png" alt=""><img class="seal" src="../assets/png/food_tangerine.png" alt=""></div>
+      <p><b>11월 1일 오픈</b> · 굴·귤 외 3 <i>D-5</i></p>
+    </div>
+  </div>
+  <div class="tabbar"><div class="tab on"><i><svg class="ic"><use href="#i-home"/></svg></i>홈</div><div class="tab mid"><i><svg class="ic"><use href="#i-camera"/></svg></i>인증</div><div class="tab"><i><svg class="ic"><use href="#i-album"/></svg></i>씰 앨범</div></div>
+</div></div>
+
+<!-- 11/11 -->
+<div class="col"><b>홈 · 11월 11일 (절정 0개인 달)</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>제철도감</h2><span class="demo">시연 11/11</span></div>
+    <div class="hero">
+      <div class="talk">
+        <img class="seal" src="../assets/png/mascot_autumn.png" alt="제철이">
+        <p><small><span class="jg">24절기</span>입동(겨울 시작) 지나고 나흘째</small>가을 씰, 이번 달이 마지막!</p>
+      </div>
+      <div class="todo">
+        <img class="seal" src="../assets/png/food_gizzard_shad.png" alt="">
+        <div class="t"><b>전어</b><span><em>D-19</em> · 11/30 마감</span></div>
+        <div class="eat">먹었어요</div>
+      </div>
+    </div>
+    <div class="sec">이번 달 제철 <span style="font-family:'Gowun Dodum';font-size:12px;color:var(--sub)">1 / 9 모음</span></div>
+    <div class="legend">막바지 4 · 곧 시작 5 · 12월부터 굴·귤 홀로그램 씰</div>
+    <div class="grid">
+      <div class="tile last"><img class="seal" src="../assets/png/food_gizzard_shad.png" alt=""><b>전어</b><span>D-19</span></div>
+      <div class="tile last"><img class="seal" src="../assets/png/food_apple.png" alt=""><b>사과</b><span>D-19</span></div>
+      <div class="tile last"><img class="seal" src="../assets/png/food_sweetpotato.png" alt=""><b>고구마</b><span>D-19</span></div>
+      <div class="tile"><img class="seal" src="../assets/png/food_oyster.png" alt=""><b>굴</b><span>곧 시작</span></div>
+      <div class="tile"><img class="seal" src="../assets/png/food_tangerine.png" alt=""><b>귤</b><span>곧 시작</span></div>
+      <div class="tile"><img class="seal" src="../assets/png/food_yellowtail.png" alt=""><b>방어</b><span>곧 시작</span></div>
+    </div>
+    <div class="meta"><span>+ 꼬막·봄동 · 감(모음) <u style="color:var(--ink)">전체 보기</u></span></div>
+    <div class="next">
+      <div class="ics"><img class="seal" src="../assets/png/food_cockle.png" alt=""><img class="seal" src="../assets/png/food_bomdong.png" alt=""></div>
+      <p><b>12월 절정 예고</b> · 굴·귤·방어·꼬막 <i>D-20</i></p>
+    </div>
+  </div>
+  <div class="tabbar"><div class="tab on"><i><svg class="ic"><use href="#i-home"/></svg></i>홈</div><div class="tab mid"><i><svg class="ic"><use href="#i-camera"/></svg></i>인증</div><div class="tab"><i><svg class="ic"><use href="#i-album"/></svg></i>씰 앨범</div></div>
+</div></div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철도감 시안 v6 · 인증·앨범</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fcf5ea; --surface:#fff8ec; --ink:#1c1b17; --sub:#5f5a4e; --line:#eadfc9; --accent:#f35242; --red:#c8321f; --autumn:#ffd8b5; --kraft:#e9d3ac;
+    --holo:linear-gradient(115deg,#ffd6f0 0%,#c9f0ff 22%,#e8ffc9 40%,#fff1b8 58%,#ffd0e8 76%,#cfd8ff 100%); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#e9e1d0; font-family:"Gowun Dodum","Malgun Gothic",system-ui,sans-serif; color:var(--ink); padding:28px; }
+  h1 { font-family:"Jua"; font-weight:400; font-size:24px; margin-bottom:4px; }
+  .note { font-size:13px; color:var(--sub); margin-bottom:22px; }
+  .row { display:flex; gap:28px; align-items:flex-start; }
+  .col > b { display:block; font-size:13px; margin-bottom:8px; }
+  .phone { width:360px; height:740px; background:var(--bg); border-radius:34px; border:6px solid #1c1b17; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  .status { height:26px; font-size:12px; display:flex; justify-content:space-between; padding:6px 20px 0; color:var(--sub); }
+  .body { flex:1; overflow:hidden; padding:4px 18px 0; }
+  img { display:block; }
+  .seal { filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 2px rgba(60,40,10,.22)); }
+  .back { height:44px; display:flex; align-items:center; justify-content:space-between; font-size:15px; color:var(--sub); }
+  .big { font-family:"Jua"; font-weight:400; font-size:24px; line-height:1.3; margin:2px 0 10px; }
+  .sec { font-family:"Jua"; font-size:15px; margin:12px 0 8px; display:flex; justify-content:space-between; align-items:baseline; }
+  .sec small { font-family:"Gowun Dodum"; font-size:12px; color:var(--sub); }
+  .cta { position:absolute; left:18px; right:18px; bottom:22px; height:56px; border-radius:28px; background:var(--accent); color:#fff; font-family:"Jua"; font-size:19px; display:grid; place-items:center; box-shadow:0 4px 0 #c9402f; }
+
+  /* S-04 촬영 */
+  .cam { background:#1c1b17; color:#fff; }
+  .cam .status { color:#bdb5a3; }
+  .seg { display:flex; margin:8px 18px 0; background:#34312a; border-radius:24px; padding:6px; }
+  .seg span { flex:1; height:40px; border-radius:18px; display:grid; place-items:center; font-family:"Jua"; font-size:15px; color:#bdb5a3; }
+  .seg span.on { background:#fff; color:var(--ink); }
+  .view { position:relative; margin:14px 18px 0; height:430px; border-radius:24px; background:radial-gradient(circle at 50% 40%, #4a463c, #2a2722); overflow:hidden; }
+  .paper { position:absolute; left:50%; top:46px; width:170px; height:300px; transform:translateX(-50%) rotate(-3deg); background:#f4efe4; border-radius:6px; padding:16px 14px; }
+  .paper i { display:block; height:7px; border-radius:4px; background:#d9d1c0; margin-bottom:12px; }
+  .paper i.s { width:60%; }
+  .guide { position:absolute; left:42px; right:42px; top:30px; bottom:60px; border:3px solid #ffe08a; border-radius:18px; }
+  .guide::before, .guide::after { content:""; position:absolute; width:28px; height:28px; border:5px solid #ffe08a; }
+  .guide::before { left:-5px; top:-5px; border-right:none; border-bottom:none; border-radius:14px 0 0 0; }
+  .guide::after { right:-5px; bottom:-5px; border-left:none; border-top:none; border-radius:0 0 14px 0; }
+  .tip { position:absolute; left:0; right:0; bottom:16px; text-align:center; font-size:13px; color:#fff; }
+  .tip b { font-family:"Jua"; font-weight:400; color:#ffe08a; }
+  .shoot { display:flex; justify-content:space-between; align-items:center; padding:22px 40px 0; }
+  .side { width:56px; text-align:center; font-size:12px; color:#bdb5a3; }
+  .side i { display:grid; place-items:center; width:48px; height:48px; border-radius:14px; background:#34312a; font-style:normal; font-size:20px; margin:0 auto 4px; }
+  .shutter { width:86px; height:86px; border-radius:43px; background:#fff; border:5px solid #1c1b17; outline:4px solid #fff; }
+  .with { margin:14px 18px 0; text-align:center; font-size:12px; color:#bdb5a3; }
+
+  /* S-05 확인 */
+  .rec { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:10px 14px; }
+  .kv { display:flex; justify-content:space-between; font-size:14px; padding:3px 0; }
+  .kv span { color:var(--sub); }
+  .kv b { font-family:"Jua"; font-weight:400; }
+  .lock { font-size:12px; color:var(--sub); margin-top:4px; }
+  .picks { display:flex; gap:8px; }
+  .pk { flex:1; background:var(--surface); border:2px solid var(--line); border-radius:18px; padding:8px; text-align:center; min-height:44px; }
+  .pk img { width:44px; height:44px; margin:0 auto 2px; }
+  .pk b { font-family:"Jua"; font-weight:400; font-size:14px; }
+  .pk span { display:block; font-size:12px; color:var(--sub); }
+  .pk.sel { border-color:var(--ink); background:#fff; }
+  .pk.more { display:grid; place-items:center; font-family:"Jua"; font-size:14px; color:var(--sub); border-style:dashed; }
+  .routes { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .rt { background:var(--surface); border:2px solid var(--line); border-radius:16px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-height:52px; }
+  .rt em { font-style:normal; font-size:20px; }
+  .rt b { font-family:"Jua"; font-weight:400; font-size:14px; display:block; }
+  .rt span { font-size:12px; color:var(--red); font-family:"Jua"; }
+  .rt.sel { border-color:var(--ink); background:#fff; }
+  .rt.had span { color:#2e6b27; }
+  .preview { margin-top:12px; background:#fff2c9; border-radius:14px; padding:10px 14px; font-size:13px; display:flex; justify-content:space-between; align-items:center; }
+  .preview b { font-family:"Jua"; font-weight:400; font-size:17px; }
+
+  /* S-07 앨범 */
+  .top { display:flex; justify-content:space-between; align-items:center; height:48px; }
+  .top h2 { font-family:"Jua"; font-weight:400; font-size:24px; }
+  .iconbtn { width:44px; height:44px; border-radius:22px; background:var(--surface); border:1px solid var(--line); display:grid; place-items:center; font-size:18px; }
+  .tier { display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:10px 14px; margin-bottom:10px; }
+  .tier img { width:54px; height:54px; flex:none; }
+  .tier b { font-family:"Jua"; font-weight:400; font-size:17px; }
+  .bar { height:10px; background:var(--line); border-radius:5px; margin:5px 0 3px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:36%; background:var(--accent); }
+  .tier span { font-size:12px; color:var(--sub); }
+  .tabs { display:flex; gap:6px; margin-bottom:8px; }
+  .st { flex:1; min-height:44px; border-radius:12px 12px 4px 4px; display:grid; place-items:center; font-family:"Jua"; font-size:14px; background:var(--surface); border:1px solid var(--line); color:var(--sub); }
+  .st.on { background:var(--kraft); border-color:#d2b789; color:var(--ink); }
+  .album { background:var(--kraft); border-radius:6px 6px 18px 18px; padding:12px 12px 12px 14px; }
+  .album .head { display:flex; justify-content:space-between; font-family:"Jua"; font-size:14px; margin-bottom:8px; color:#5a4220; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px 8px; }
+  .slot { aspect-ratio:1; border:2px dashed #b8996a; border-radius:20px; display:grid; place-items:center; position:relative; background:rgba(255,248,236,.35); }
+  .slot img { width:74%; height:74%; }
+  .slot.empty img { filter:grayscale(1) brightness(.4) contrast(.2); opacity:.22; }
+  .slot.empty::after { content:"?"; position:absolute; font-family:"Jua"; font-size:24px; color:#6b5230; }
+  .slot.filled { border:none; background:none; }
+  .slot.filled img, .slot.holo img { width:96%; height:96%; }
+  .slot.holo { border:none; background:var(--holo); box-shadow:0 0 0 3px #fff, 0 3px 6px rgba(80,40,90,.2); }
+  .nm { text-align:center; font-family:"Jua"; font-size:13px; margin-top:3px; color:#4a3618; }
+  .nm.off { color:#5e4626; font-family:"Gowun Dodum"; font-size:12px; }
+  .pips { display:flex; justify-content:center; gap:3px; margin-top:2px; }
+  .pips i { width:8px; height:8px; border-radius:4px; background:#cdb384; }
+  .pips i.on { background:var(--red); }
+  .hid { margin-top:10px; font-size:12px; color:var(--sub); text-align:center; }
+  .hid u { color:var(--ink); }
+  .tabbar { height:78px; background:var(--surface); border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:flex-start; padding-top:8px; }
+  .tab { width:84px; text-align:center; font-size:12px; color:var(--sub); }
+  .tab i { display:block; font-style:normal; font-size:22px; line-height:30px; }
+  .tab.on { color:var(--ink); font-family:"Jua"; font-size:13px; }
+  .tab.mid i { width:58px; height:58px; border-radius:29px; background:var(--accent); color:#fff; margin:-28px auto 2px; display:grid; place-items:center; font-size:24px; box-shadow:0 4px 0 #c9402f; border:3px solid #fff; }
+  .tab.mid { color:var(--ink); font-family:"Jua"; font-size:13px; }
+  .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.15em; }
+  .ic.fill { fill:currentColor; stroke:none; }
+  .ld { display:inline-block; width:8px; height:8px; border-radius:4px; background:#3ab26a; margin-right:6px; vertical-align:1px; }
+  /* 탭 라벨 정렬: 서체·크기·줄높이 통일, 켜짐은 색으로만 */
+  .tab, .tab.on, .tab.mid { font-family:"Jua"; font-size:13px; line-height:18px; }
+  .tab i { height:30px; line-height:30px; display:grid; place-items:center; margin-bottom:5px; }
+  .tab.mid i { margin:-28px auto 5px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+<symbol id="i-album" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9.5 8.5h5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.5l2.2 10.5h10l2-7.5H6.6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+<symbol id="i-dish" viewBox="0 0 24 24"><path d="M3.5 14.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M12 6v3M9 9.5h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4z"/><path d="M3.5 8 12 12l8.5-4M12 12v9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 5-5 3.5 3.5 2.5-2.5 4 4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.2 3.6-8.3.9 1.7 1.5 2.6 2.7 3.1.2-2.6 1.4-4.6 3.2-6.1-.1 3.6 3.5 5.9 3.5 11.1C18.5 18.4 15.9 21 12 21z"/></symbol>
+</defs></svg>
+<h1>제철도감 시안 v6 · 인증 촬영 · 인증 확인 · 씰 앨범</h1>
+<div class="note">홈의 "먹었어요"로 들어오면 음식이 미리 선택된 상태. 확인 화면에서 이미 받은 경로 도장은 ✓로 보여 주고, 새 도장이 되는 경로를 고르게 유도. 앨범 씰 아래 점 4개 = 경로 도장. 2026-11-11</div>
+<div class="row">
+
+<!-- S-04 촬영 -->
+<div class="col"><b>S-04 인증 · 촬영</b>
+<div class="phone cam">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="back" style="padding:0 18px;color:#bdb5a3"><span>✕ 닫기</span><span>봄동 인증 중</span></div>
+  <div class="seg"><span class="on">영수증</span><span>음식 사진</span></div>
+  <div class="view">
+    <div class="paper"><i></i><i class="s"></i><i></i><i style="background:#ffd98a"></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div>
+    <div class="guide"></div>
+    <div class="tip"><b>가게 이름과 날짜</b>가 보이게 찍어 주세요</div>
+  </div>
+  <div class="shoot">
+    <div class="side"><i><svg class="ic"><use href="#i-image"/></svg></i>갤러리</div>
+    <div class="shutter"></div>
+    <div class="side"><i><svg class="ic"><use href="#i-bolt"/></svg></i>플래시</div>
+  </div>
+  <div class="with">영수증은 기기 안에서만 읽고 저장하지 않아요</div>
+</div></div>
+
+<!-- S-05 확인 -->
+<div class="col"><b>S-05 인증 확인</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="back"><span>← 다시 찍기</span></div>
+    <div class="big">영수증 읽었어요!<br>뭐 드셨어요?</div>
+    <div class="rec">
+      <div class="kv"><span>가게</span><b>할매 밤집</b></div>
+      <div class="kv"><span>결제일</span><b>10월 27일</b></div>
+      <div class="lock"><svg class="ic"><use href="#i-lock"/></svg> 읽은 내용은 고칠 수 없어요</div>
+    </div>
+    <div class="sec">음식 <small>영수증에서 찾았어요</small></div>
+    <div class="picks">
+      <div class="pk sel"><img class="seal" src="../assets/png/food_chestnut.png" alt=""><b>밤</b><span>막바지</span></div>
+      <div class="pk"><img class="seal" src="../assets/png/food_sweetpotato.png" alt=""><b>고구마</b><span>✦ 절정</span></div>
+      <div class="pk more">다른 음식</div>
+    </div>
+    <div class="sec">어디서? <small>새 도장이면 XP</small></div>
+    <div class="routes">
+      <div class="rt had"><em><svg class="ic"><use href="#i-cart"/></svg></em><div><b>마트</b><span>✓ 받은 도장</span></div></div>
+      <div class="rt sel"><em><svg class="ic"><use href="#i-dish"/></svg></em><div><b>동네 식당</b><span>+10</span></div></div>
+      <div class="rt"><em><svg class="ic"><use href="#i-box"/></svg></em><div><b>온라인 주문</b><span>+15</span></div></div>
+      <div class="rt"><em><svg class="ic"><use href="#i-pin"/></svg></em><div><b>산지 방문</b><span>+30</span></div></div>
+    </div>
+    <div class="preview"><span>밤 도장 2번째</span><b>+10 XP</b></div>
+  </div>
+  <div class="cta">인증하기</div>
+</div></div>
+
+<!-- S-07 앨범 -->
+<div class="col"><b>S-07 씰 앨범</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="top"><h2>씰 앨범</h2><div class="iconbtn" aria-label="설정"><svg class="ic"><use href="#i-gear"/></svg></div></div>
+    <div class="tier">
+      <img class="seal" src="../assets/png/mascot_tier2.png" alt="">
+      <div style="flex:1"><b>철든 사람</b><div class="bar"><i></i></div><span>XP 115 / 300 · 다음 단계까지 185</span></div>
+    </div>
+    <div class="tabs"><div class="st">봄</div><div class="st">여름</div><div class="st on">가을</div><div class="st">겨울</div><div class="st">지역</div></div>
+    <div class="album">
+      <div class="head"><span>가을 페이지</span><span>3 / 5 장 · 도장 4 / 20</span></div>
+      <div class="grid">
+        <div><div class="slot holo"><img class="seal" src="../assets/png/food_persimmon.png" alt=""></div><div class="nm">감 ✦</div><div class="pips"><i class="on"></i><i></i><i></i><i></i></div></div>
+        <div><div class="slot filled"><img class="seal" src="../assets/png/food_chestnut.png" alt=""></div><div class="nm">밤</div><div class="pips"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+        <div><div class="slot filled"><img class="seal" src="../assets/png/food_apple.png" alt=""></div><div class="nm">사과</div><div class="pips"><i class="on"></i><i></i><i></i><i></i></div></div>
+        <div><div class="slot empty"><img src="../assets/png/food_sweetpotato.png" alt=""></div><div class="nm off">고구마</div></div>
+        <div><div class="slot empty"><img src="../assets/png/food_gizzard_shad.png" alt=""></div><div class="nm off">전어</div></div>
+      </div>
+    </div>
+    <div class="hid">조개·해산물은 숨겼어요 · <u>설정에서 바꾸기</u></div>
+  </div>
+  <div class="tabbar"><div class="tab"><i><svg class="ic"><use href="#i-home"/></svg></i>홈</div><div class="tab mid"><i><svg class="ic"><use href="#i-camera"/></svg></i>인증</div><div class="tab on"><i><svg class="ic"><use href="#i-album"/></svg></i>씰 앨범</div></div>
+</div></div>
+
+</div>
+</body>
+</html>

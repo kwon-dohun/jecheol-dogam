@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제철도감 시안 v5 · 첫 실행 안내 + 다시 먹게 만들기</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Bagel+Fat+One&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff8ec; --surface:#ffffff; --ink:#1c1b17; --sub:#5f5a4e; --line:#ede4d3; --accent:#e8553e; --red:#d2416a; --autumn:#ffe1c7; --winter:#cde8fa; --spring:#ffd6e8; --summer:#bdebc8;
+    --holo:linear-gradient(135deg,#ffd6e8 0%,#fff3b8 28%,#c9f2d8 52%,#cfe3ff 76%,#e6d4ff 100%); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#e9e1d0; font-family:"Noto Sans KR",system-ui,sans-serif; color:var(--ink); padding:28px; }
+  h1 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:24px; margin-bottom:4px; }
+  .note { font-size:13px; color:var(--sub); margin-bottom:22px; max-width:1500px; }
+  .row { display:flex; gap:24px; align-items:flex-start; }
+  .col > b { display:block; font-size:13px; margin-bottom:8px; }
+  .phone { width:340px; height:720px; background:var(--bg); border-radius:34px; border:6px solid #1c1b17; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  .status { height:26px; font-size:12px; display:flex; justify-content:space-between; padding:6px 20px 0; color:var(--sub); }
+  img { display:block; }
+  .seal { filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 2px rgba(60,40,10,.22)); }
+
+  /* 온보딩 공통 */
+  .skip { position:absolute; right:14px; top:34px; height:44px; padding:0 12px; display:grid; place-items:center; font-size:14px; color:var(--sub); }
+  .stage { height:330px; margin:50px 18px 0; border-radius:28px; position:relative; display:grid; place-items:center; }
+  .txt { padding:22px 26px 0; }
+  .step { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; color:var(--red); }
+  .txt h2 { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:25px; line-height:1.3; margin:4px 0 8px; }
+  .txt p { font-size:14px; line-height:1.6; color:#3d3a33; }
+  .txt p b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  color:var(--ink); }
+  .dots { position:absolute; left:0; right:0; bottom:92px; display:flex; justify-content:center; gap:6px; }
+  .dots i { width:8px; height:8px; border-radius:4px; background:#d8ccb3; }
+  .dots i.on { width:22px; background:var(--ink); }
+  .cta { position:absolute; left:18px; right:18px; bottom:22px; height:56px; border-radius:28px; background:#1c1b17; color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:19px; display:grid; place-items:center;  }
+  .cta.dark { background:var(--ink); box-shadow:0 4px 0 #000; }
+
+  /* 1: 먹고 인증 → 씰 */
+  .flow { display:flex; align-items:center; gap:10px; }
+  .rcpt { width:96px; height:130px; background:#fff; border-radius:6px; box-shadow:0 3px 0 #e2d5bd; padding:12px 10px; transform:rotate(-6deg); }
+  .rcpt i { display:block; height:6px; border-radius:3px; background:#e6dcc8; margin-bottom:9px; }
+  .rcpt i.hl { background:#ffe68a; }
+  .rcpt span { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:12px; color:var(--sub); }
+  .arrow { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400; font-size:30px; color:var(--red); }
+  .flow img { width:120px; height:120px; }
+
+  /* 2: 일반 vs 반짝이 */
+  .vs { display:flex; gap:14px; align-items:flex-end; }
+  .card { width:128px; border-radius:24px; padding:12px; text-align:center; }
+  .card img { width:100px; height:100px; margin:0 auto 6px; }
+  .card b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:15px; display:block; }
+  .card span { font-size:12px; color:var(--sub); }
+  .card.normal { background:var(--surface); border:1px solid var(--line); }
+  .card.holo { background:var(--holo); border:3px solid #fff; box-shadow:0 6px 14px rgba(80,40,90,.18); transform:rotate(3deg) scale(1.06); }
+  .card.holo span { color:#3b2a4a; }
+
+  /* 3: 성장 사다리 */
+  .ladder { display:flex; align-items:flex-end; gap:2px; }
+  .lv { text-align:center; width:58px; }
+  .lv img { margin:0 auto 4px; }
+  .lv b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700;  font-size:12px; display:block; line-height:1.2; }
+  .lv span { font-size:12px; color:var(--sub); }
+
+  /* 4: 경로 도장 */
+  .stamps { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:270px; }
+  .stp { background:var(--surface); border:2px dashed #d3c6af; border-radius:18px; padding:10px; text-align:center; }
+  .stp em { font-style:normal; font-size:26px; display:block; }
+  .stp b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  font-size:14px; display:block; }
+  .stp span { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; color:var(--red); }
+  .stp.on { border:2px solid var(--red); background:#fff; transform:rotate(-3deg); }
+
+  /* 결과 화면 */
+  .rbody { padding:4px 18px 0; }
+  .big { font-family:"Bagel Fat One","Noto Sans KR",sans-serif; font-weight:400;  font-size:24px; line-height:1.25; text-align:center; margin:12px 0 10px; }
+  .got { background:var(--holo); border:4px solid #fff; border-radius:28px; width:150px; height:150px; margin:0 auto 12px; padding:12px; transform:rotate(-5deg); box-shadow:0 8px 18px rgba(80,40,90,.22); }
+  .got img { width:100%; height:100%; }
+  .xp { display:flex; justify-content:center; gap:6px; margin-bottom:12px; }
+  .xp span { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700; font-size:13px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:6px 12px; }
+  .xp span.tot { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .route { background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:12px 14px; }
+  .route .h { display:flex; justify-content:space-between; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:15px; margin-bottom:8px; }
+  .route .h span { font-family:"Noto Sans KR",system-ui,sans-serif; font-size:12px; color:var(--sub); }
+  .rs { display:flex; gap:6px; }
+  .r { flex:1; text-align:center; border:2px dashed #d3c6af; border-radius:14px; padding:8px 6px; min-height:44px; }
+  .r em { font-style:normal; font-size:20px; display:block; }
+  .r small { font-size:12px; color:var(--sub); display:block; line-height:1.2; }
+  .r b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:700;  font-size:12px; color:var(--red); }
+  .r.on { border:2px solid var(--red); background:#fff; }
+  .r.on b { color:#2ba35b; }
+  .hint { margin-top:10px; font-size:13px; line-height:1.45; background:#fff1c2; border-radius:14px; padding:8px 12px; }
+  .hint b { font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800;  }
+  .cta2 { position:absolute; left:18px; right:18px; bottom:62px; height:56px; border-radius:28px; background:#1c1b17; color:#fff; font-family:"Noto Sans KR",system-ui,sans-serif; font-weight:800; font-size:19px; display:grid; place-items:center;  }
+  .ghost { position:absolute; left:0; right:0; bottom:12px; height:44px; display:grid; place-items:center; font-size:14px; color:var(--sub); }
+  .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.15em; }
+  .ic.fill { fill:currentColor; stroke:none; }
+  .ld { display:inline-block; width:8px; height:8px; border-radius:4px; background:#2ba35b; margin-right:6px; vertical-align:1px; }
+
+  /* ── 디자인 시스템 v1 (2026-11-11): 크림 · 딥그린 제목·탭바 · 검정 알약 버튼 · 노랑 포인트 ── */
+  :root { --green:#0e5236; --on-green:#cfe3d6; --yellow:#ffe68a; --muted:#5f5a4e; --line-soft:#f1e9da; --dash:#d3c6af;
+    --display:"Bagel Fat One","Noto Sans KR",sans-serif; --sans:"Noto Sans KR",system-ui,sans-serif; --num:"Space Grotesk","Noto Sans KR",sans-serif; }
+  body { font-family:var(--sans); }
+  h1 { font-family:var(--display); font-weight:400; color:var(--green); }
+  .body { padding-left:20px; padding-right:20px; }
+  /* 화면 제목은 딥그린 */
+  .top h2, .dhead h3, .big, .logo, .ob h2, .obt, .title { color:var(--green); line-height:1.18; }
+  /* 주 버튼: 검정 알약 58px */
+  .cta, .cta2, .barfix .main, .main2 { height:58px; border-radius:29px; background:var(--ink); color:#fff8ec; font-family:var(--sans); font-weight:800; font-size:16px; box-shadow:none; }
+  .cta { left:20px; right:20px; bottom:28px; }
+  .barfix { padding:12px 20px 28px; }
+  /* 보조 버튼: 흰 바탕 + 2px 잉크 테두리 */
+  .cta.dark { background:var(--ink); box-shadow:none; }
+  .barfix .sub, .sub2 {height:58px; border-radius:29px; background:#fff; color:var(--ink); border:2px solid var(--ink); font-family:var(--sans); font-weight:800; font-size:16px; box-shadow:none; }
+  .ghost { font-family:var(--sans); font-weight:700; font-size:14px; color:var(--muted); min-height:44px; }
+  /* 하단 탭바: 딥그린 84px, 가운데 노랑 원 */
+  .tabbar { height:84px; background:var(--green); border-top:none; border-radius:28px 28px 0 0; padding-top:10px; }
+  .tab, .tab.on, .tab.mid { font-family:var(--sans); font-size:13px; line-height:18px; font-weight:500; color:var(--on-green); }
+  .tab.on { color:var(--yellow); font-weight:800; }
+  .tab i { height:30px; line-height:30px; display:grid; place-items:center; margin-bottom:4px; font-size:22px; }
+  .tab.mid { color:var(--yellow); font-weight:800; }
+  .tab.mid i { width:64px; height:64px; border-radius:32px; background:var(--yellow); color:var(--ink); border:5px solid #fff8ec; box-shadow:none; margin:-44px auto 4px; font-size:26px; }
+  /* 카드와 타일 */
+  .tile, .list, .box, .next { border-radius:20px; }
+  .tile { box-shadow:0 4px 10px rgba(28,27,23,.08); }
+  .hero, .badge, .rhero { border-radius:26px; }
+  /* 강조 카드: 딥그린 + 노랑 버튼 */
+  .trend { background:var(--green); }
+  .trend .pic { background:rgba(255,248,236,.14); }
+  .trend .lab { color:var(--yellow); }
+  .trend span { color:var(--on-green); }
+  .trend .src { color:var(--on-green); opacity:.8; }
+  .trend .go { background:var(--yellow); color:var(--ink); font-weight:800; min-height:44px; border-radius:22px; }
+  /* 칩: 선택 = 잉크 */
+  .chip { border-radius:13px; }
+  /* 씰 3단계 막대 16×4 */
+  .pips i { width:16px; height:4px; border-radius:2px; background:#e4daca; }
+  .pips i.n { background:var(--ink); } .pips i.h { background:var(--holo); } .pips i.g { background:var(--gold); }
+  /* 씰 앨범 판: 세이지 */
+  .album { border-radius:26px; }
+  .slot { border-color:var(--dash); background:rgba(255,255,255,.5); }
+  .st.on { background:var(--ink); color:#fff8ec; border-color:var(--ink); }
+  .r.on { border-color:#2ba35b; color:#2ba35b; }
+  /* 숫자 */
+  .clock b, .sum b { font-family:var(--num); font-weight:700; }
+  .lock { background:#14301f; background-image:none; }
+  .heart { color:#d2416a; }
+  /* 눌림·포커스 */
+  .cta:active, .main:active, .main2:active, .sub:active, .sub2:active { transform:scale(.97); transition:transform .12s; }
+  :focus-visible { outline:3px solid var(--green); outline-offset:2px; }
+  .pin.ad { color:#e8553e; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+<symbol id="i-album" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/><path d="M9.5 8.5h5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.5l2.2 10.5h10l2-7.5H6.6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+<symbol id="i-dish" viewBox="0 0 24 24"><path d="M3.5 14.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M12 6v3M9 9.5h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4z"/><path d="M3.5 8 12 12l8.5-4M12 12v9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 5-5 3.5 3.5 2.5-2.5 4 4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.2 3.6-8.3.9 1.7 1.5 2.6 2.7 3.1.2-2.6 1.4-4.6 3.2-6.1-.1 3.6 3.5 5.9 3.5 11.1C18.5 18.4 15.9 21 12 21z"/></symbol>
+</defs></svg>
+<h1>제철도감 시안 v5 · 처음 켜면 나오는 안내 4장 + 다시 먹게 만드는 결과 화면</h1>
+<div class="note">안내는 첫 실행에 한 번, 언제든 "건너뛰기". 설정 &gt; 사용법에서 다시 볼 수 있다. 다시 먹게 만드는 장치 = 경로 도장(같은 음식도 다른 곳에서 먹으면 새 도장 + XP, 기존 규칙 "음식·경로 첫 조합마다 XP" 그대로). 2026-11-11</div>
+
+<div class="row">
+
+<!-- 안내 1 -->
+<div class="col"><b>안내 1 · 씰 모으기</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="skip">건너뛰기</div>
+  <div class="stage" style="background:var(--autumn)">
+    <div class="flow">
+      <div class="rcpt"><span>영수증</span><i></i><i class="hl"></i><i></i><i></i><i></i></div>
+      <div class="arrow">➜</div>
+      <img class="seal" src="../assets/png/food_gizzard_shad.png" alt="">
+    </div>
+  </div>
+  <div class="txt">
+    <h2>제철 음식 먹고<br>영수증 찍으면 씰 한 장</h2>
+    <p>지금이 제철인 음식을 먹고 <b>영수증이나 사진</b>으로 인증하면 그 음식의 <b>띠부씰</b>을 줘요. 모은 씰은 씰 앨범에 붙어요.</p>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="cta">다음</div>
+</div></div>
+
+<!-- 안내 2 -->
+<div class="col"><b>안내 2 · 홀로그램 씰</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="skip">건너뛰기</div>
+  <div class="stage" style="background:#f3ecff">
+    <div class="vs">
+      <div class="card normal"><img class="seal" src="../assets/png/food_persimmon.png" alt=""><b>일반 씰</b><span>제철 기간 아무 때나</span></div>
+      <div class="card holo"><img class="seal" src="../assets/png/food_persimmon.png" alt=""><b>✦ 홀로그램 씰</b><span>절정일 때만!</span></div>
+    </div>
+  </div>
+  <div class="txt">
+    <h2>제일 맛있을 때 먹으면<br>홀로그램 씰</h2>
+    <p>음식마다 <b>제일 맛있는 '절정'</b> 기간이 있어요. 그때 인증하면 무지개빛 <b>홀로그램 씰</b>이 나와요. 홈에서 무지개 칸이 지금 절정인 음식이에요.</p>
+  </div>
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
+  <div class="cta">다음</div>
+</div></div>
+
+<!-- 안내 3 -->
+<div class="col"><b>안내 3 · 제철이 키우기</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="skip">건너뛰기</div>
+  <div class="stage" style="background:var(--summer)">
+    <div class="ladder">
+      <div class="lv"><img class="seal" src="../assets/png/mascot_tier1.png" width="44" height="44" alt=""><b>철부지</b><span>0</span></div>
+      <div class="lv"><img class="seal" src="../assets/png/mascot_tier2.png" width="50" height="50" alt=""><b>철든<br>사람</b><span>100</span></div>
+      <div class="lv"><img class="seal" src="../assets/png/mascot_tier3.png" width="56" height="56" alt=""><b>제철<br>사냥꾼</b><span>300</span></div>
+      <div class="lv"><img class="seal" src="../assets/png/mascot_tier4.png" width="62" height="62" alt=""><b>계절<br>포식자</b><span>700</span></div>
+      <div class="lv"><img class="seal" src="../assets/png/mascot_tier5.png" width="70" height="70" alt=""><b>진짜<br>제철이</b><span>1500</span></div>
+    </div>
+  </div>
+  <div class="txt">
+    <h2>인증할 때마다 XP,<br>제철이가 자라요</h2>
+    <p>씰을 받을 때 <b>XP</b>가 쌓이고, XP가 모이면 제철이가 <b>5단계</b>로 자라요. 매년 1월 1일에 새 시즌이 시작돼요.</p>
+  </div>
+  <div class="dots"><i></i><i></i><i class="on"></i><i></i></div>
+  <div class="cta">다음</div>
+</div></div>
+
+<!-- 안내 4 -->
+<div class="col"><b>안내 4 · 한 번 먹고 끝이 아니에요</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="stage" style="background:#fff2c9">
+    <div class="stamps">
+      <div class="stp on"><em><svg class="ic"><use href="#i-cart"/></svg></em><b>마트</b><span>+5</span></div>
+      <div class="stp"><em><svg class="ic"><use href="#i-dish"/></svg></em><b>동네 식당</b><span>+10</span></div>
+      <div class="stp"><em><svg class="ic"><use href="#i-box"/></svg></em><b>온라인 주문</b><span>+15</span></div>
+      <div class="stp"><em><svg class="ic"><use href="#i-pin"/></svg></em><b>산지 방문</b><span>+30</span></div>
+    </div>
+  </div>
+  <div class="txt">
+    <h2>같은 음식도 다른 데서 먹으면<br>도장 하나 더</h2>
+    <p>씰마다 <b>경로 도장 4칸</b>이 있어요. 마트에서 산 전어, 식당에서 먹은 전어는 각각 도장과 XP를 줘요. 산지에 직접 가면 <b>+30</b>!</p>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i class="on"></i></div>
+  <div class="cta dark">시작하기</div>
+</div></div>
+
+<!-- 결과 -->
+<div class="col"><b>인증 결과 · 다음 도장 안내</b>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="rbody">
+    <div class="big">띠부띠부!<br>전어 홀로그램 씰 획득</div>
+    <div class="got"><img class="seal" src="../assets/png/food_gizzard_shad.png" alt=""></div>
+    <div class="xp"><span>마트 +5</span><span>첫 씰 +10</span><span class="tot">XP 105</span></div>
+    <div class="route">
+      <div class="h">전어 경로 도장<span>1 / 4</span></div>
+      <div class="rs">
+        <div class="r on"><em><svg class="ic"><use href="#i-cart"/></svg></em><small>마트</small><b>✓</b></div>
+        <div class="r"><em><svg class="ic"><use href="#i-dish"/></svg></em><small>식당</small><b>+10</b></div>
+        <div class="r"><em><svg class="ic"><use href="#i-box"/></svg></em><small>온라인</small><b>+15</b></div>
+        <div class="r"><em><svg class="ic"><use href="#i-pin"/></svg></em><small>산지</small><b>+30</b></div>
+      </div>
+      <div class="hint">다음엔 <b>식당에서 전어구이</b> 어때요? 도장 하나 더 + XP 10</div>
+    </div>
+  </div>
+  <div class="cta2">앨범에 붙이기</div>
+  <div class="ghost">홈으로</div>
+</div></div>
+
+</div>
+</body>
+</html>
