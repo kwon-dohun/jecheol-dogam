@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "제철도감 OCR PoC",
+    "slug": "jecheol-ocr-poc",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.jecheol.ocrpoc"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "dev.jecheol.ocrpoc",
+      "permissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "영수증을 촬영해 OCR 인식률을 시험합니다.",
+          "photosPermission": "영수증 사진을 선택해 OCR 인식률을 시험합니다."
+        }
+      ],
+      [
+        "rn-mlkit-ocr",
+        {
+          "ocrModels": ["latin", "korean"],
+          "ocrUseBundled": true
+        }
+      ],
+      "expo-router"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c70f662a-d41f-4e6f-b0e9-359bc9d28456"
+      }
+    },
+    "owner": "dohunthebillionare",
+    "scheme": "jecheol"
+  }
+}
