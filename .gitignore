@@ -18,6 +18,9 @@ local.properties
 keystore.properties
 *.jks
 *.keystore
+.env*
+!.env.example
+supabase/.temp/
 
 # OS
 .DS_Store
