@@ -1,7 +1,8 @@
 # ADR-0004 보안 규칙은 소유권·형식·불변성·상한만 검증한다
 
-- **상태**: 확정 (2026-11-10) · Gemini 교차검증 반영
+- **상태**: **Firestore 규칙 부분은 폐기 (2026-11-27, ADR-0006)**. Supabase RLS로 옮겼고 "소유권·형식·불변성만 검증, 복잡한 일관성은 규칙에 넣지 않는다"는 원칙만 유지한다 (DATA.md 2장). · Gemini 교차검증 반영
 - **관련**: docs/DATA.md 2장, ADR-0001, F-REC-02
+> **개정 2026-11-11**: XP 폐지(SPEC Q8)로 "users.xpYear 증가분 ≤ 50" 규칙은 없어졌다. 대신 cells의 씰 단계는 false→true만, badges의 count는 증가만 허용한다 (DATA.md 2장). 단순 규칙 원칙은 그대로다.
 
 ## 맥락
 처음 안은 인증 확정 트랜잭션에서 `getAfter()`/`existsAfter()`로 "XP 증가분 = 새 record의 xpAwarded" 같은 일관성을 규칙에서 검증하는 것이었다.
