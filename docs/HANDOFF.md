@@ -4,6 +4,7 @@
 
 ## 2026-11-27
 - **상태**: 공모전 → 실서비스 전환 결정 (ADR-0006). 문서 사슬을 Expo+Supabase 기준으로 개정. `app/`에 Expo 58 + Expo Router 골격, OCR PoC 화면(`/dev/ocr`), 린트·포맷·테스트·pre-commit·CI.
-- **OCR**: 엔진 `rn-mlkit-ocr`. 첫 EAS 빌드는 라틴 모델 누락으로 Kotlin 컴파일 실패 → `ocrModels`에 `latin` 추가함. 재빌드 전. 측정(20장, 합격선 14장)은 미뤘다.
-- **다음**: Supabase 프로젝트(클라우드/로컬 결정) → 첫 마이그레이션(DATA.md 2장) → 첫 세로 조각(홈 → 상세 → 사진 인증 → 앨범).
+- **OCR**: 엔진 `rn-mlkit-ocr`. 첫 EAS 빌드는 라틴 모델 누락으로 Kotlin 컴파일 실패 → `ocrModels`에 `latin` 추가함. 재빌드 성공(EAS 빌드 c2ab579f, OCR PoC는 이 APK로 측정 가능). 단 그 뒤 `expo-sqlite`를 넣어서 앱 본편은 다시 빌드해야 한다. 측정(20장, 합격선 14장)은 미뤘다.
+- **커밋 안 된 작업 (같은 날 후반)**: SPEC 본문 개정(F-AUTH-01·02, F-REC-03, F-ONB-02, F-LAND-01), `tools/build_foods.py` → `app/data/foods.json`(33종)·`app/assets/foods/`(384px)·`app/src/data/foodImages.ts`, 도메인 `food.ts`·`seal.ts`·`recordPolicy.ts`·`streak.ts`와 테스트, 첫 마이그레이션 `supabase/migrations/20261127000000_init.sql`(표 6개·RLS·`commit_record`), RLS 통합 테스트 `app/test/rls.test.ts`(`npm run test:db`, **아직 한 번도 안 돌림**), `expo-sqlite`·`react-native-url-polyfill`·`@supabase/supabase-js` 설치.
+- **다음**: ① 로컬 Supabase 시작 — **2026-11-27 시도는 "Docker Desktop is unable to start"로 실패.** Docker Desktop을 직접 켜서 엔진이 Running인지 확인한 뒤 `npx supabase start`. 계속 안 되면 클라우드(서울) 개발 프로젝트로 전환 검토 → `npm run test:db` 통과시키기 ② `src/data/supabase.ts`(공식 Expo 예제: expo-sqlite localStorage) ③ 화면: 홈 그리드 → 음식 상세 → 사진 인증 → 앨범. 로그인은 개발 빌드 전용 이메일 테스트 로그인으로 먼저, 소셜 3종은 각 개발자 콘솔 등록 후(도훈 작업) ④ 네이티브 패키지가 늘었으니 dev build 다시 → 에뮬레이터(로컬 DB 주소는 `10.0.2.2:54321`).
 - **미확인**: 소셜 로그인 3종의 Expo 연결 방식, Apple 토큰 철회, 같은 이메일 계정 연결.

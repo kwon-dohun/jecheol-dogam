@@ -39,7 +39,8 @@
           "ocrUseBundled": true
         }
       ],
-      "expo-router"
+      "expo-router",
+      "expo-sqlite"
     ],
     "extra": {
       "eas": {
