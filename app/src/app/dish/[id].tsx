@@ -1,74 +1,204 @@
-// S-03 음식 상세 (F-DISH-01): 요약 + 12달 달력 + 산지. 레시피 덩어리는 범위 밖(ADR-0006).
-import { Link, router, useLocalSearchParams } from "expo-router";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+// S-03 음식 상세 (F-DISH-01). 시안: design/final-shots/screens-v9_2.png
+// 레시피("어떻게 먹나")는 범위 밖, 찜 하트·고르는 법은 그 기능을 만들 때 붙인다.
+import { useEffect, useState } from "react";
+import Feather from "@expo/vector-icons/Feather";
+import { router, useLocalSearchParams } from "expo-router";
+import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import { foodById } from "../../data/foods";
 import { foodImages } from "../../data/foodImages";
+import { getCells } from "../../data/records";
 import { useSession } from "../../data/session";
 import { today } from "../../data/today";
-import { seasonSummary, statusOf } from "../../domain/food";
+import { daysLeft, seasonSummary, statusOf } from "../../domain/food";
+import type { Cell } from "../../domain/seal";
+import { Back, Card, Pill } from "../../ui/kit";
+import { C, F, holo } from "../../ui/theme";
 
-const CELL = ["#eee", "#dff3e4", "#fdd7f0", "#ffe7c7"]; // 시즌 아님 / 제철 / 절정 / 막바지
-const LABEL = ["", "제철", "절정", "막바지"];
+const CHIP = ["시즌 아님", "곧 시작", "지금 절정", "막바지"];
+const KIND: Record<string, string> = {
+  fruit: "과일",
+  veg: "채소·나물",
+  fish: "생선",
+  seafood: "조개·해산물",
+  regional: "지역 음식",
+};
+const MARK = ["transparent", C.success, "transparent", "#f0a060"]; // 제철 초록 · 막바지 주황 (절정은 무지개 칸)
 
 export default function Dish() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const session = useSession();
+  const [cell, setCell] = useState<Cell | null>(null);
   const food = foodById(id);
+  const [y, m, d] = today().split("-").map(Number);
+
+  useEffect(() => {
+    if (session && food)
+      getCells(y)
+        .then((c) => setCell(c[food.id] ?? null))
+        .catch(() => {});
+  }, [session, food, y]);
+
   if (!food)
     return (
       <View style={s.root}>
-        <Text>음식 정보를 찾을 수 없어요.</Text>
-        <Text style={s.link} onPress={() => router.back()}>
-          뒤로 가기
-        </Text>
+        <Back />
+        <Text style={s.body}>음식 정보를 찾을 수 없어요.</Text>
       </View>
     );
-  const m = +today().slice(5, 7);
+
+  const st = food.type === "seasonal" ? statusOf(food, m) : 0;
+  const chip = st === 3 ? `막바지 D-${daysLeft(food, { y, m, d })}` : CHIP[st];
+  const next = !cell?.normal
+    ? st === 2
+      ? "지금 먹으면 일반 씰 · 영수증이면 홀로그램까지"
+      : "지금 먹으면 일반 씰"
+    : st === 2 && !cell.holo
+      ? "영수증으로 인증하면 홀로그램 씰"
+      : "올해 씰을 받았어요";
+
   return (
-    <ScrollView contentContainerStyle={s.root}>
-      <Image source={foodImages[food.id]} style={s.img} />
-      <Text style={s.title}>{food.name}</Text>
-      {!!food.intro && <Text>{food.intro}</Text>}
-      {food.type === "seasonal" && (
-        <>
-          <View style={s.cal}>
-            {food.seasonByMonth.map((st, i) => (
-              <View key={i} style={[s.month, { backgroundColor: CELL[st] }, i + 1 === m && s.now]}>
-                <Text style={s.mText}>{i + 1}</Text>
-                <Text style={s.mText}>{LABEL[st]}</Text>
+    <View style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={s.root}>
+        <Back />
+        <View style={s.hero}>
+          <Image source={foodImages[food.id]} style={s.img} />
+          <View style={{ flex: 1, gap: 8 }}>
+            <Text style={s.title}>{food.name}</Text>
+            <View style={s.row}>
+              {food.type === "seasonal" && (
+                <View style={[s.chip, st === 2 && { overflow: "hidden" }]}>
+                  {st === 2 && <Image source={holo} style={StyleSheet.absoluteFill} />}
+                  <Text style={s.chipText}>{chip}</Text>
+                </View>
+              )}
+              <View style={s.chip}>
+                <Text style={s.chipText}>{KIND[food.category]}</Text>
               </View>
-            ))}
+            </View>
           </View>
-          <Text>{seasonSummary(food)}</Text>
-          {statusOf(food, m) === 0 && <Text style={s.dim}>지금은 시즌이 아니에요.</Text>}
-        </>
+        </View>
+        {!!food.intro && <Text style={s.body}>{food.intro}</Text>}
+
+        {food.type === "seasonal" && (
+          <>
+            <View style={s.cal}>
+              {food.seasonByMonth.map((v, i) => (
+                <View key={i} style={s.mWrap}>
+                  {i + 1 === m && <Text style={s.now}>지금</Text>}
+                  <View style={[s.month, i + 1 === m && { borderColor: C.ink, borderWidth: 2 }]}>
+                    {v === 2 && (
+                      <Image source={holo} style={[StyleSheet.absoluteFill, { borderRadius: 12 }]} />
+                    )}
+                    {(v === 1 || v === 3) && <View style={[s.mark, { backgroundColor: MARK[v] }]} />}
+                    <Text style={[s.mNum, v === 0 && { color: C.faint }]}>{i + 1}</Text>
+                  </View>
+                </View>
+              ))}
+            </View>
+            <Text style={s.summary}>{seasonSummary(food)}</Text>
+            <View style={s.row}>
+              <Legend holoSwatch label="절정" />
+              <Legend color={C.success} label="제철" />
+              <Legend color="#f0a060" label="막바지" />
+            </View>
+          </>
+        )}
+
+        {session && (
+          <Card style={s.sealCard}>
+            <Image source={holo} style={s.sw} />
+            <View style={{ flex: 1 }}>
+              <Text style={s.item}>{next}</Text>
+              <Text style={s.sub}>금테까지 경로 도장 {cell?.stamps.length ?? 0} / 4</Text>
+            </View>
+          </Card>
+        )}
+
+        {!!food.originsText && (
+          <>
+            <View style={s.band} />
+            <Text style={s.h2}>어디서 사나</Text>
+            <Card style={s.origin}>
+              <Feather name="map-pin" size={20} color={C.ink} />
+              <Text style={[s.item, { flex: 1 }]}>이름난 산지 · {food.originsText}</Text>
+            </Card>
+          </>
+        )}
+      </ScrollView>
+      <View style={s.bottom}>
+        <Pill
+          label="먹었어요 · 인증"
+          onPress={() => router.push(session ? `/record?food=${food.id}` : "/login")}
+        />
+      </View>
+    </View>
+  );
+}
+
+function Legend({ color, holoSwatch, label }: { color?: string; holoSwatch?: boolean; label: string }) {
+  return (
+    <View style={[s.row, { gap: 4 }]}>
+      {holoSwatch ? (
+        <Image source={holo} style={s.lg} />
+      ) : (
+        <View style={[s.lg, { backgroundColor: color }]} />
       )}
-      {!!food.originsText && <Text style={s.dim}>이름난 산지: {food.originsText}</Text>}
-      <Link href={session ? `/record?food=${food.id}` : "/login"} asChild>
-        <Pressable style={s.cta}>
-          <Text style={s.ctaText}>먹었어요 · 인증</Text>
-        </Pressable>
-      </Link>
-    </ScrollView>
+      <Text style={s.sub}>{label}</Text>
+    </View>
   );
 }
 
 const s = StyleSheet.create({
-  root: { padding: 16, paddingTop: 56, gap: 12 },
-  img: { width: 120, height: 120, alignSelf: "center" },
-  title: { fontSize: 24, fontWeight: "700" },
-  cal: { flexDirection: "row", flexWrap: "wrap", gap: 4 },
-  month: { width: "15%", paddingVertical: 6, borderRadius: 8, alignItems: "center" },
-  now: { borderWidth: 2, borderColor: "#333" },
-  mText: { fontSize: 11 },
-  dim: { color: "#666" },
-  link: { color: "#2a6", fontWeight: "600", paddingVertical: 12 },
-  cta: {
-    backgroundColor: "#2a6",
+  root: { padding: 20, paddingTop: 48, paddingBottom: 120, gap: 16 },
+  hero: { flexDirection: "row", alignItems: "center", gap: 16 },
+  img: { width: 96, height: 96 },
+  title: { fontFamily: F.title, fontSize: 36, color: C.green, lineHeight: 42 },
+  row: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
+  chip: {
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: C.line,
+    backgroundColor: C.surface,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  chipText: { fontSize: 13, fontWeight: "700", color: C.ink },
+  body: { fontSize: 14, lineHeight: 22, color: C.ink },
+  cal: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 12 },
+  mWrap: { width: "15.5%", alignItems: "center" },
+  now: {
+    position: "absolute",
+    top: -9,
+    zIndex: 1,
+    backgroundColor: C.ink,
+    color: C.cream,
+    fontSize: 10,
+    fontWeight: "800",
+    paddingHorizontal: 5,
+    borderRadius: 6,
+    overflow: "hidden",
+  },
+  month: {
+    width: "100%",
+    height: 46,
     borderRadius: 12,
-    minHeight: 48,
+    borderWidth: 1,
+    borderColor: C.line,
+    backgroundColor: C.surface,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
   },
-  ctaText: { color: "#fff", fontWeight: "700", fontSize: 16 },
+  mark: { position: "absolute", top: 7, width: 18, height: 4, borderRadius: 2 },
+  mNum: { fontFamily: F.num, fontSize: 15, color: C.ink },
+  summary: { fontSize: 15, fontWeight: "800", color: C.ink },
+  lg: { width: 14, height: 6, borderRadius: 3 },
+  sub: { fontSize: 12, color: C.muted },
+  sealCard: { flexDirection: "row", alignItems: "center", gap: 12 },
+  sw: { width: 36, height: 36, borderRadius: 10 },
+  item: { fontSize: 15, fontWeight: "800", color: C.ink },
+  band: { height: 6, backgroundColor: C.lineSoft, marginHorizontal: -20 },
+  h2: { fontFamily: F.title, fontSize: 22, color: C.green },
+  origin: { flexDirection: "row", alignItems: "center", gap: 12 },
+  bottom: { position: "absolute", left: 20, right: 20, bottom: 28 },
 });

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { daysLeft, homeGrid, seasonSummary, statusOf, type Food } from "./food.ts";
+import { daysLeft, homeGrid, homeLine, seasonSummary, statusOf, type Food } from "./food.ts";
 
 const food = (id: string, name: string, code: string, extra: Partial<Food> = {}): Food => ({
   id,
@@ -82,4 +82,14 @@ test("foods.json: 33종, 모든 달 제철 6종 이상, 절정 없는 달 없음
       `${m}월 절정 없음`,
     );
   }
+});
+
+test("F-HOME-01 제철이 한마디: 첫 사용자 / 막바지 D-day / 절정", () => {
+  const apple = food("apple", "사과", "000000111230", { easyToBuy: true }); // 11월 막바지
+  const gul = food("oyster", "굴", "233000000013");
+  const peakOnly = food("persimmon", "감", "000000001220");
+  const date = { y: 2026, m: 11, d: 27 };
+  assert.equal(homeLine([apple, gul], date, true), "반가워요! 사과 제철이 한창일 때 오셨네요");
+  assert.equal(homeLine([apple, gul], date, false), "사과는 3일 뒤면 끝나요. 놓치면 내년이에요!");
+  assert.equal(homeLine([peakOnly], date, false), "감은 지금이 제일 맛있어요!");
 });

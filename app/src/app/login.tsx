@@ -1,9 +1,11 @@
-// S-01 로그인 (F-AUTH-01). 소셜 3종은 각 개발자 콘솔 등록 후 붙인다.
-// 지금은 개발 빌드에서만 로컬 Supabase 이메일 테스트 로그인을 쓴다 (릴리스에는 없음).
+// S-01 로그인 (F-AUTH-01). 시안: design/final-shots/screens-v10_2.png
+// 소셜 3종은 각 개발자 콘솔 등록 후 붙인다. 지금은 개발 빌드에서만 로컬 Supabase 이메일 테스트 로그인.
 import { useState } from "react";
+import Feather from "@expo/vector-icons/Feather";
 import { router } from "expo-router";
-import { Platform, Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { supabase } from "../data/supabase";
+import { C, F, mascot } from "../ui/theme";
 
 export default function Login() {
   const [age, setAge] = useState(false);
@@ -29,27 +31,39 @@ export default function Login() {
     router.replace("/");
   }
 
+  const social = (label: string) => (
+    <Pressable key={label} disabled style={[s.social, { opacity: 0.45 }]}>
+      <Text style={s.socialText}>{label}로 시작하기 (준비 중)</Text>
+    </Pressable>
+  );
+
   return (
-    <View style={s.root}>
-      <Text style={s.title}>제철도감 시작하기</Text>
-      <View style={s.row}>
-        <Switch value={age} onValueChange={setAge} accessibilityLabel="만 14세 이상입니다" />
-        <Text>만 14세 이상입니다</Text>
+    <ScrollView contentContainerStyle={s.root}>
+      <Image source={mascot.base} style={s.mascot} />
+      <Text style={s.logo}>제철도감</Text>
+      <Text style={s.sub}>제철 음식 먹고, 띠부씰 모으기</Text>
+      <View style={s.note}>
+        <Text style={s.small}>로그인하면 씰 앨범·뱃지·찜이 내 계정에 저장돼요</Text>
       </View>
-      <Pressable style={[s.btn, s.off]} disabled>
-        <Text>카카오로 시작하기 (준비 중)</Text>
+
+      <Pressable
+        style={s.age}
+        onPress={() => setAge(!age)}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: age }}
+      >
+        <View style={[s.box, age && { backgroundColor: C.ink }]}>
+          {age && <Feather name="check" size={16} color={C.cream} />}
+        </View>
+        <Text style={s.body}>만 14세 이상이에요</Text>
       </Pressable>
-      <Pressable style={[s.btn, s.off]} disabled>
-        <Text>구글로 시작하기 (준비 중)</Text>
-      </Pressable>
-      {Platform.OS === "ios" && (
-        <Pressable style={[s.btn, s.off]} disabled>
-          <Text>Apple로 시작하기 (준비 중)</Text>
-        </Pressable>
-      )}
+      {social("카카오")}
+      {social("구글")}
+      {Platform.OS === "ios" && social("Apple")}
+
       {__DEV__ && (
         <View style={s.dev}>
-          <Text style={s.dim}>개발 빌드 전용 테스트 로그인 (로컬 Supabase)</Text>
+          <Text style={s.small}>개발 빌드 전용 테스트 로그인 (로컬 Supabase)</Text>
           <TextInput
             style={s.input}
             placeholder="이메일"
@@ -65,51 +79,84 @@ export default function Login() {
             value={pw}
             onChangeText={setPw}
           />
-          <View style={s.row}>
+          <View style={{ flexDirection: "row", gap: 8 }}>
             <Pressable
-              style={[s.btn, (!age || busy) && s.off]}
+              style={[s.devBtn, (!age || busy) && { opacity: 0.4 }]}
               disabled={!age || busy}
               onPress={() => devLogin(false)}
             >
-              <Text>로그인</Text>
+              <Text style={s.socialText}>로그인</Text>
             </Pressable>
             <Pressable
-              style={[s.btn, (!age || busy) && s.off]}
+              style={[s.devBtn, (!age || busy) && { opacity: 0.4 }]}
               disabled={!age || busy}
               onPress={() => devLogin(true)}
             >
-              <Text>가입</Text>
+              <Text style={s.socialText}>가입</Text>
             </Pressable>
           </View>
         </View>
       )}
-      {!!msg && <Text>{msg}</Text>}
-    </View>
+      {!!msg && <Text style={s.body}>{msg}</Text>}
+      <Pressable onPress={() => router.replace("/")} style={s.link}>
+        <Text style={[s.small, { textDecorationLine: "underline" }]}>로그인 없이 둘러보기</Text>
+      </Pressable>
+    </ScrollView>
   );
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, padding: 16, paddingTop: 56, gap: 12 },
-  title: { fontSize: 22, fontWeight: "700" },
-  row: { flexDirection: "row", alignItems: "center", gap: 8 },
-  btn: {
-    minHeight: 48,
-    paddingHorizontal: 16,
-    borderRadius: 12,
+  root: { flexGrow: 1, padding: 20, paddingTop: 72, alignItems: "stretch", gap: 12 },
+  mascot: { width: 120, height: 120, alignSelf: "center" },
+  logo: { fontFamily: F.title, fontSize: 40, color: C.ink, textAlign: "center" },
+  sub: { fontSize: 14, color: C.muted, textAlign: "center" },
+  note: {
+    backgroundColor: C.surface,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: "#ccc",
+    borderColor: C.line,
+    padding: 12,
+    marginBottom: 24,
+  },
+  small: { fontSize: 12, color: C.muted, textAlign: "center" },
+  age: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44 },
+  box: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: C.ink,
     alignItems: "center",
     justifyContent: "center",
   },
-  off: { opacity: 0.4 },
-  dev: { gap: 8, padding: 12, borderRadius: 12, backgroundColor: "#f6f6f6" },
-  dim: { color: "#666", fontSize: 12 },
-  input: {
-    minHeight: 44,
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    backgroundColor: "#fff",
+  body: { fontSize: 14, color: C.ink },
+  social: {
+    height: 58,
+    borderRadius: 29,
+    borderWidth: 2,
+    borderColor: C.ink,
+    backgroundColor: C.surface,
+    alignItems: "center",
+    justifyContent: "center",
   },
+  socialText: { fontSize: 16, fontWeight: "800", color: C.ink },
+  dev: { gap: 8, padding: 12, borderRadius: 16, borderWidth: 1, borderStyle: "dashed", borderColor: C.dash },
+  input: {
+    minHeight: 48,
+    borderWidth: 1,
+    borderColor: C.line,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    backgroundColor: C.surface,
+  },
+  devBtn: {
+    flex: 1,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: C.ink,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  link: { minHeight: 44, alignItems: "center", justifyContent: "center" },
 });

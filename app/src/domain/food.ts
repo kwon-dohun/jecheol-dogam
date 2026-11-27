@@ -79,3 +79,32 @@ export function homeGrid(
     .filter((f) => f.type === "seasonal" && statusOf(f, month) > 0 && !opts.hidden?.includes(f.category))
     .sort((a, b) => group(a) - group(b) || a.name.localeCompare(b.name, "ko"));
 }
+
+// 받침이 있으면 "은", 없으면 "는"
+const topic = (name: string) => {
+  const c = name.charCodeAt(name.length - 1) - 0xac00;
+  return c >= 0 && c < 11172 && c % 28 !== 0 ? `${name}은` : `${name}는`;
+};
+
+// 제철이 한마디 (F-HOME-01 처리 2). foods는 이미 그 달 제철만 정렬된 homeGrid 결과.
+// shortcut: "작년 이맘때" 문장은 아직 없다. 작년 기록 조회를 붙일 때 맨 앞 분기로 추가한다.
+export function homeLine(foods: Food[], date: Ymd, firstUser: boolean): string {
+  if (!foods.length) return "이번 달 제철을 골라 보세요!";
+  if (firstUser) {
+    const pick =
+      foods.find((f) => statusOf(f, date.m) === 2 && f.easyToBuy) ??
+      foods.find((f) => statusOf(f, date.m) === 2) ??
+      foods[0];
+    return `반가워요! ${pick.name} 제철이 한창일 때 오셨네요`;
+  }
+  const late = foods
+    .filter((f) => statusOf(f, date.m) === 3)
+    .map((f) => ({ f, d: daysLeft(f, date) }))
+    .sort((a, b) => a.d - b.d)[0];
+  if (late)
+    return late.d === 0
+      ? `${topic(late.f.name)} 오늘이 마지막이에요!`
+      : `${topic(late.f.name)} ${late.d}일 뒤면 끝나요. 놓치면 내년이에요!`;
+  const peak = foods.find((f) => statusOf(f, date.m) === 2) ?? foods[0];
+  return `${topic(peak.name)} 지금이 제일 맛있어요!`;
+}

@@ -21,3 +21,9 @@
 - **에뮬레이터 요령**: ① GPU 모드면 화면이 검게 나올 수 있다 → `emulator -avd Pixel_9_Pro -gpu swiftshader_indirect`. ② Android 17은 dev client가 PC의 Metro에 붙을 때 `ACCESS_LOCAL_NETWORK` 권한이 필요한데 권한 창이 응답 없음이 될 수 있다 → `adb shell pm grant dev.jecheol.ocrpoc android.permission.ACCESS_LOCAL_NETWORK`. 릴리스 앱은 인터넷의 Supabase에 붙으므로 해당 없음(확인 필요). ③ `adb reverse tcp:8081 tcp:8081` 후 `exp+jecheol-ocr-poc://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081`로 연다.
 - **다음**: 디자인 시안 v10 적용(impeccable) → 뱃지(F-DOGAM-02)·찜(F-FAV-01)·숨기기(F-PREF-01)·첫 실행 안내(F-ONB-01) → 영수증 인증(OCR 측정 포함).
 
+## 2026-11-28 디자인 시안 적용
+- **끝남**: 홈·상세·인증(촬영→음식·경로→결과)·앨범·로그인에 v10 시안 적용. 하단 탭바(홈·인증·씰 앨범), 제철이 한마디(첫 사용자/막바지 D-day/절정, 테스트 포함). 에뮬레이터에서 가입→가운데 인증→감 사진 인증→결과→앨범까지 화면 확인.
+- **구현 차이**: DESIGN.md 9장 (본문 시스템 글꼴, Feather 아이콘, 홀로그램 이미지).
+- **주의**: PC를 다시 켜면 Docker가 내려가 있다 → Docker Desktop 실행 후 `npx supabase start`. 첫 번들 로딩은 10초 넘게 빈 화면일 수 있다(글꼴·그림 로딩).
+- **다음**: 뱃지(F-DOGAM-02)·찜(F-FAV-01)·숨기기(F-PREF-01)·첫 실행 안내(F-ONB-01) → 영수증 인증(OCR 측정 포함).
+

@@ -71,6 +71,23 @@ for f in foods:
     im.save(img_dir / f"{f['id']}.png", optimize=True)
 # F-ONB-02 환영 씰: 제철이 기본 그림
 im = Image.open(ROOT / "assets/png/mascot_base.png"); im.thumbnail((384, 384)); im.save(img_dir / "welcome.png", optimize=True)
+# 제철이 계절 그림 (홈 한마디·로그인)
+ui_dir = ROOT / "app/assets/ui"
+ui_dir.mkdir(parents=True, exist_ok=True)
+for k in ["base", "spring", "summer", "autumn", "winter"]:
+    im = Image.open(ROOT / f"assets/png/mascot_{k}.png"); im.thumbnail((384, 384)); im.save(ui_dir / f"mascot_{k}.png", optimize=True)
+# 홀로그램 바탕 (DESIGN.md 2장 holo: 135도, 5색). 그라데이션 라이브러리(네이티브) 대신 이미지 한 장.
+W = 256
+stops = [(0, (0xFF, 0xD6, 0xE8)), (0.28, (0xFF, 0xF3, 0xB8)), (0.52, (0xC9, 0xF2, 0xD8)), (0.76, (0xCF, 0xE3, 0xFF)), (1, (0xE6, 0xD4, 0xFF))]
+def at(t):
+    for (a, ca), (b, cb) in zip(stops, stops[1:]):
+        if t <= b:
+            u = (t - a) / (b - a)
+            return tuple(round(x + (y - x) * u) for x, y in zip(ca, cb))
+    return stops[-1][1]
+holo = Image.new("RGB", (W, W))
+holo.putdata([at((x + y) / (2 * (W - 1))) for y in range(W) for x in range(W)])
+holo.save(ui_dir / "holo.png", optimize=True)
 # RN은 그림을 정적 require로만 묶을 수 있어서 대응표를 생성한다.
 lines = ["// tools/build_foods.py가 생성. 손으로 고치지 않는다.", "export const foodImages: Record<string, number> = {"]
 lines += [f'  {f["id"]}: require("../../assets/foods/{f["id"]}.png"),' for f in foods]
