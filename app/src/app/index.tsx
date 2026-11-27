@@ -34,7 +34,10 @@ export default function Home() {
           const st = statusOf(f, m);
           return (
             <Link key={f.id} href={`/dish/${f.id}`} asChild>
-              <Pressable style={[s.tile, st === 2 && s.peak]} accessibilityLabel={`${f.name} ${STATUS[st]}`}>
+              <Pressable
+                style={StyleSheet.flatten([s.tile, st === 2 && s.peak])}
+                accessibilityLabel={`${f.name} ${STATUS[st]}`}
+              >
                 <Image source={foodImages[f.id]} style={s.img} />
                 <Text style={s.name}>{f.name}</Text>
                 <Text style={s.dim}>{st === 3 ? `막바지 D-${daysLeft(f, { y, m, d })}` : STATUS[st]}</Text>
