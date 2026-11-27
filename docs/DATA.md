@@ -7,7 +7,7 @@
 ## 1. 데이터 구성
 
 ### 1-1. 앱 내장 데이터 (DB에 올리지 않음, ADR-0003)
-`data/foods.json` — 제철 음식 데이터. 앱 업데이트 또는 EAS Update로 바뀐다.
+`data/foods.json` — 제철 음식 데이터. 앱 업데이트 또는 EAS Update로 바뀐다. **`tools/build_foods.py`가 `design/season-data.md`·`food-roster-v2.md`·`asset-map.md`에서 생성한다** (JSON을 손으로 고치지 않는다). 2026-11-27 v1에 들어간 필드: id, name, aliases, type, category, seasonByMonth, dogamSeason, originsText, intro, easyToBuy, sourceGrade, image. 나머지 필드(origins 키, howToPick, safetyNote, affiliate)는 그 기능을 만들 때 추가한다.
 
 | 필드 | 타입 | 설명 |
 |---|---|---|
@@ -19,7 +19,9 @@
 | foods[].category | `fruit` `veg` `fish` `seafood` `regional` | 음식 종류 (숨기기 단위, P-PREF-01) |
 | foods[].seasonByMonth | int[12] | 1~12월 상태 0/1/2/3 (`design/season-data.md`). 지역 음식은 전부 0 |
 | foods[].dogamSeason | `spring` `summer` `autumn` `winter` `region` | 앨범 탭 |
-| foods[].origins | {region, why}[] | 이름난 산지. `region`은 `시도 시군구`. 산지 방문 판정과 상세 화면에 씀 |
+| foods[].originsText | string | 이름난 산지 표시용 문장 (명단 그대로, 예: `통영·거제`). 상세 화면에 씀 |
+| foods[].origins | {region, why}[] | 이름난 산지. `region`은 `시도 시군구`. **산지 방문 판정(REGION_MISMATCH)을 만들 때 추가** (영수증 OCR 이후) |
+| foods[].image | string | 캐릭터 그림 파일명 (`assets/png/<image>.png`) |
 | foods[].intro | string | 한 줄 소개 |
 | foods[].howToPick | string[3] | 고르는 법 |
 | foods[].recipeIds | string[] | 레시피 ID. **이번 범위 밖(ADR-0006): 빈 배열로 둔다** |
@@ -162,6 +164,7 @@ create policy waitlist_insert on launch_waitlist for insert to anon, authenticat
 | `commit_record` | Postgres RPC (한 트랜잭션) | 영수증 해시 insert(중복 시 거절) → records insert → album_cells upsert(단계는 OR로만 켜짐, 도장 병합) → profiles 연속 주 갱신 → badges upsert(count는 증가만). 입력은 클라이언트가 계산한 `gained`와 record 필드. 결과는 저장된 단계·도장·뱃지 | F-REC-02, F-REC-03 |
 | `delete-account` | Edge Function | 호출자의 JWT를 확인하고 service role로 Auth 사용자를 삭제 (CASCADE로 전부 삭제). 클라이언트는 Auth 사용자를 지울 수 없어서 필요하다 | F-AUTH-02 |
 
+RPC가 하는 최소 검증 (2026-11-27 구현 때 추가): 사진 인증이 일반 씰 외의 것을 받거나 산지 방문이면 `ROUTE_NOT_ALLOWED`, 영수증 결제일을 **서버 시각으로** 다시 확인해 `DATE_EXPIRED`(시간대 여유 1일). `simulated` 플래그는 기록에 남기기만 하고 검사를 건너뛰는 데 쓰지 않는다 (클라이언트 값이라 믿을 수 없음, T7). 그래서 개발 빌드의 날짜 조정은 화면 표시에만 영향을 주고 영수증 저장은 실제 날짜 기준이다.
 씰·뱃지 계산은 클라이언트가 하고 RPC는 저장만 한다. 사용자가 자기 앨범을 조작할 수 있지만 본인 앨범에만 영향이 있다 (순위표 없음, ADR-0006). 순위표·광고 성과가 생기면 계산을 RPC 안으로 옮긴다.
 
 ### 3-2. 클라이언트 내부 모듈 (구현 지도)
