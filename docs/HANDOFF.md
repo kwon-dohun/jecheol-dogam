@@ -8,3 +8,10 @@
 - **커밋 안 된 작업 (같은 날 후반)**: SPEC 본문 개정(F-AUTH-01·02, F-REC-03, F-ONB-02, F-LAND-01), `tools/build_foods.py` → `app/data/foods.json`(33종)·`app/assets/foods/`(384px)·`app/src/data/foodImages.ts`, 도메인 `food.ts`·`seal.ts`·`recordPolicy.ts`·`streak.ts`와 테스트, 첫 마이그레이션 `supabase/migrations/20261127000000_init.sql`(표 6개·RLS·`commit_record`), RLS 통합 테스트 `app/test/rls.test.ts`(`npm run test:db`, **아직 한 번도 안 돌림**), `expo-sqlite`·`react-native-url-polyfill`·`@supabase/supabase-js` 설치.
 - **다음**: ① 로컬 Supabase 시작 — **2026-11-27 시도는 "Docker Desktop is unable to start"로 실패.** Docker Desktop을 직접 켜서 엔진이 Running인지 확인한 뒤 `npx supabase start`. 계속 안 되면 클라우드(서울) 개발 프로젝트로 전환 검토 → `npm run test:db` 통과시키기 ② `src/data/supabase.ts`(공식 Expo 예제: expo-sqlite localStorage) ③ 화면: 홈 그리드 → 음식 상세 → 사진 인증 → 앨범. 로그인은 개발 빌드 전용 이메일 테스트 로그인으로 먼저, 소셜 3종은 각 개발자 콘솔 등록 후(도훈 작업) ④ 네이티브 패키지가 늘었으니 dev build 다시 → 에뮬레이터(로컬 DB 주소는 `10.0.2.2:54321`).
 - **미확인**: 소셜 로그인 3종의 Expo 연결 방식, Apple 토큰 철회, 같은 이메일 계정 연결.
+
+## 2026-11-27 (이어서)
+- **끝남·커밋됨**: Supabase 클라이언트(`app/src/data/supabase.ts`, 공식 Expo 예제 방식), 화면 5개 — 홈 그리드(`/`), 음식 상세(`/dish/[id]`), 사진 인증(`/record`), 앨범+환영 씰(`/album`), 로그인(`/login`, 소셜 3종은 "준비 중", 개발 빌드 전용 이메일 테스트 로그인). 기능 위주 최소 UI이고 디자인 시안(v10) 적용은 아직.
+- **막힘**: Docker Desktop이 안 뜬다(WSL 응답 없음). 도훈이 직접 고치기로 함. 고친 뒤: 저장소 루트에서 `npx supabase start`(CLI v2.122.0 고정, 포트 55xxx — 옷장 앱이 54xxx 사용) → `app/.env.local`에 `EXPO_PUBLIC_SUPABASE_URL=http://10.0.2.2:55321`(에뮬레이터 기준)과 anon 키 → `cd app && npm run test:db`.
+- **dev build 완료**: expo-sqlite 등을 넣은 빌드 cb9a2c7b (EAS). 에뮬레이터·공기계에 이 APK를 설치하고 `npx expo start`로 붙는다.
+- **다음**: RLS 테스트 통과 → 에뮬레이터에서 가입 → 사진 인증 → 앨범 흐름 확인 → 디자인 시안 적용(impeccable) → 뱃지(F-DOGAM-02)·찜·숨기기.
+
