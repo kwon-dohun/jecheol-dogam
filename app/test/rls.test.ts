@@ -35,11 +35,7 @@ const photo = (food = "bomdong") => ({
   p_food_id: food,
   p_route: "mart",
   p_method: "photo",
-  p_album_year: 2027,
-  p_app_month: "2027-01",
   p_gained: ["normal"],
-  p_record_week: "2027-W03",
-  p_streak_weeks: 1,
 });
 const receipt = (hash: string) => ({
   ...photo(),
@@ -124,16 +120,14 @@ test("P-SEAL-01 단계는 켜지기만 하고 첫 도장 기록은 유지된다"
 });
 
 test("DATA 2장 클라이언트는 기록·칸을 직접 쓰거나 연속 주를 못 바꾼다", async () => {
-  const ins = await A.db
-    .from("records")
-    .insert({
-      user_id: A.id,
-      food_id: "x",
-      route: "mart",
-      method: "photo",
-      album_year: 2027,
-      app_month: "2027-01",
-    });
+  const ins = await A.db.from("records").insert({
+    user_id: A.id,
+    food_id: "x",
+    route: "mart",
+    method: "photo",
+    album_year: 2027,
+    app_month: "2027-01",
+  });
   assert.ok(ins.error);
   const cell = await A.db.from("album_cells").update({ gold: true }).eq("user_id", A.id).select();
   assert.equal(cell.data?.length ?? 0, 0);
@@ -146,11 +140,13 @@ test("DATA 2장 클라이언트는 기록·칸을 직접 쓰거나 연속 주를
   assert.ifError(fav.error);
 });
 
-test("F-LAND-01 AC-5 출시 알림: 비회원은 넣기만, 읽기는 못 한다", async () => {
+test("F-LAND-01 AC-5 출시 알림: 함수로만 넣고, 중복이어도 같은 응답, 읽기는 못 한다 (S-05)", async () => {
   const email = `wait-${randomUUID()}@test.local`;
-  assert.ifError((await anon.from("launch_waitlist").insert({ email })).error);
-  const dup = await anon.from("launch_waitlist").insert({ email });
-  assert.equal(dup.error?.code, "23505"); // 앱은 이것도 같은 성공 메시지로 보인다
+  assert.ifError((await anon.rpc("join_waitlist", { p_email: email })).error);
+  assert.ifError((await anon.rpc("join_waitlist", { p_email: email })).error); // 가입 여부를 응답으로 알 수 없다
+  const long = await anon.rpc("join_waitlist", { p_email: `${"a".repeat(300)}@test.local` });
+  assert.match(long.error?.message ?? "", /INVALID_INPUT/);
+  assert.ok((await anon.from("launch_waitlist").insert({ email: `x-${email}` })).error);
   const read = await anon.from("launch_waitlist").select("email");
   assert.equal(read.data?.length ?? 0, 0);
   await admin.from("launch_waitlist").delete().eq("email", email);
@@ -171,4 +167,79 @@ test("F-AUTH-02 AC-2 계정 삭제 → 모든 행이 CASCADE로 사라진다", a
     const r = await admin.from(t).select("*", { count: "exact", head: true }).eq(col, C.id);
     assert.equal(r.count, 0, t);
   }
+});
+
+// ── 보안 리뷰(2026-11-30) 재현 테스트. 마이그레이션 20261130000000_harden 전에는 실패했다. ──
+
+const kstYear = () => new Date(Date.now() + 9 * 3600000).getUTCFullYear();
+
+test("T1c 비회원은 commit_record를 부를 수 없다", async () => {
+  assert.ok((await anon.rpc("commit_record", photo())).error);
+});
+
+test("T1f receipt_hashes는 클라이언트가 읽지도 쓰지도 못한다", async () => {
+  const r = await A.db.from("receipt_hashes").select("*");
+  assert.equal(r.data?.length ?? 0, 0);
+  assert.ok((await A.db.from("receipt_hashes").insert({ hash: hash(), owner_id: A.id })).error);
+});
+
+test("F-REC-02 AC-2 같은 영수증을 두 사람이 동시에 보내도 한 명만 성공한다", async () => {
+  const h = hash();
+  const rs = await Promise.all([
+    A.db.rpc("commit_record", receipt(h)),
+    B.db.rpc("commit_record", receipt(h)),
+  ]);
+  assert.equal(rs.filter((r) => !r.error).length, 1);
+  assert.match(rs.find((r) => r.error)!.error!.message, /DUPLICATE_RECEIPT/);
+});
+
+test("T-atomic 거절된 호출은 영수증 해시도 남기지 않는다", async () => {
+  const h = hash();
+  assert.ok((await A.db.rpc("commit_record", { ...receipt(h), p_route: "teleport" })).error);
+  assert.ifError((await A.db.rpc("commit_record", receipt(h))).error);
+});
+
+test("S-02 형식·크기가 틀린 입력은 INVALID_INPUT", async () => {
+  for (const over of [
+    { p_food_id: "../../etc" },
+    { p_gained: ["normal", "stamp:foo"] },
+    { p_gained: Array(500).fill("normal") },
+    { p_store_name: "가".repeat(101) },
+    { p_badges: [{ badge_id: "streak-26", count: 9999 }] },
+  ]) {
+    const r = await A.db.rpc("commit_record", { ...photo(), ...over });
+    assert.match(r.error?.message ?? "", /INVALID_INPUT/, JSON.stringify(over).slice(0, 60));
+  }
+});
+
+test("S-02 한 사용자가 하루 50건을 넘기면 RATE_LIMITED", async () => {
+  const C = await makeUser();
+  for (let i = 0; i < 50; i++) assert.ifError((await C.db.rpc("commit_record", photo(`food${i}`))).error);
+  const r = await C.db.rpc("commit_record", photo("food50"));
+  assert.match(r.error?.message ?? "", /RATE_LIMITED/);
+  await admin.auth.admin.deleteUser(C.id);
+});
+
+test("S-04 가입 때 연속 주·가입일을 직접 정할 수 없다", async () => {
+  const email = `rls-${randomUUID()}@test.local`;
+  const password = randomBytes(18).toString("base64url");
+  const { data } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
+  const db = createClient(URL, ANON, opts);
+  await db.auth.signInWithPassword({ email, password });
+  const r = await db
+    .from("profiles")
+    .insert({ id: data.user!.id, age_confirmed: true, streak_weeks: 26, created_at: "2020-01-01T00:00:00Z" });
+  assert.ok(r.error);
+  await admin.auth.admin.deleteUser(data.user!.id);
+});
+
+test("S-07·S-08 앨범 연도·연속 주는 서버(한국 시각)가 정한다", async () => {
+  const C = await makeUser();
+  assert.ifError((await C.db.rpc("commit_record", photo())).error);
+  assert.ifError((await C.db.rpc("commit_record", photo("naengi"))).error);
+  const cells = await C.db.from("album_cells").select("album_year");
+  assert.deepEqual([...new Set(cells.data?.map((c) => c.album_year))], [kstYear()]);
+  const me = await C.db.from("profiles").select("streak_weeks").single();
+  assert.equal(me.data?.streak_weeks, 1); // 같은 주 두 번 = 1주
+  await admin.auth.admin.deleteUser(C.id);
 });

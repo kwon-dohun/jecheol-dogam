@@ -1,10 +1,10 @@
-// 영수증 파서 인식률 측정. 실행: (app) node ../tools/measure_parser.ts [-v]
-// 데이터: app/src/domain/fixtures/receipts.json (외부 LLM이 만든 가상 OCR 텍스트 60건, 실제 영수증 아님)
+// 영수증 파서 인식률 측정. 실행: (app) node ../tools/measure_parser.ts [-v] [receipts-v2.json]
+// 데이터: app/src/domain/fixtures/ — receipts.json(1차 60건), receipts-v2.json(2차 100건, ML Kit 흉내). 둘 다 외부 LLM이 만든 가상 텍스트라 실제 영수증 측정을 대신하지 못한다.
 import { readFileSync } from "node:fs";
 import { parseReceipt } from "../app/src/domain/receiptParser.ts";
 
 type R = { id: string; kind: string; text: string; expected: { store: string | null; paidAt: string | null }; note: string };
-const data: R[] = JSON.parse(readFileSync(new URL("../app/src/domain/fixtures/receipts.json", import.meta.url), "utf8"));
+const data: R[] = JSON.parse(readFileSync(new URL(`../app/src/domain/fixtures/${process.argv.find((a) => a.endsWith(".json")) ?? "receipts.json"}`, import.meta.url), "utf8"));
 const norm = (s: string | null) => (s ?? "").replace(/[^0-9a-zA-Z가-힣ㄱ-ㅎㅏ-ㅣ]/g, "");
 function lev(a: string, b: string) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);

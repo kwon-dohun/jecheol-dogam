@@ -33,6 +33,7 @@ export default function Dish() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const session = useSession();
   const [cell, setCell] = useState<Cell | null>(null);
+  const [err, setErr] = useState(false);
   const food = foodById(id);
   const [y, m, d] = today().split("-").map(Number);
 
@@ -40,7 +41,7 @@ export default function Dish() {
     if (session && food)
       getCells(y)
         .then((c) => setCell(c[food.id] ?? null))
-        .catch(() => {});
+        .catch(() => setErr(true));
   }, [session, food, y]);
 
   if (!food)
@@ -119,7 +120,7 @@ export default function Dish() {
           <Card style={s.sealCard}>
             <Image source={holo} style={s.sw} />
             <View style={{ flex: 1 }}>
-              <Text style={s.item}>{next}</Text>
+              <Text style={s.item}>{err ? "씰 상태를 불러오지 못했어요" : next}</Text>
               <Text style={s.sub}>금테까지 경로 도장 {cell?.stamps.length ?? 0} / 4</Text>
             </View>
           </Card>

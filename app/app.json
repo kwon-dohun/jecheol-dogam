@@ -19,7 +19,8 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "dev.jecheol.ocrpoc",
-      "permissions": ["android.permission.RECORD_AUDIO"]
+      "allowBackup": false,
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -28,8 +29,9 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "영수증을 촬영해 OCR 인식률을 시험합니다.",
-          "photosPermission": "영수증 사진을 선택해 OCR 인식률을 시험합니다."
+          "cameraPermission": "음식 사진이나 영수증을 찍어 인증하려면 카메라가 필요해요. 사진은 휴대폰 안에서만 쓰고 서버로 보내지 않아요.",
+          "photosPermission": "영수증 사진을 골라 인증하려면 사진 접근이 필요해요. 사진은 휴대폰 안에서만 쓰고 서버로 보내지 않아요.",
+          "microphonePermission": false
         }
       ],
       [

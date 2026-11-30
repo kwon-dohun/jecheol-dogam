@@ -24,6 +24,8 @@ const MSG: Record<string, string> = {
   NOT_IN_SEASON: "지금은 이 음식의 제철이 아니에요. 제철일 때 다시 와 주세요!",
   ROUTE_NOT_ALLOWED: "사진 인증으로는 고를 수 없는 경로예요.",
   UNAUTHENTICATED: "로그인이 만료됐어요. 다시 로그인해 주세요.",
+  RATE_LIMITED: "오늘은 인증을 너무 많이 했어요. 내일 다시 해 주세요.",
+  INVALID_INPUT: "인증 내용을 확인하지 못했어요. 앱을 업데이트해 주세요.",
   NETWORK: "인터넷에 연결되면 다시 눌러 주세요. 입력한 내용은 그대로예요.",
 };
 
@@ -42,7 +44,7 @@ export default function Record() {
   useEffect(() => {
     getCells(+day.slice(0, 4))
       .then(setCells)
-      .catch(() => {});
+      .catch(() => setMsg("씰 상태를 불러오지 못했어요."));
   }, [day]);
 
   async function shoot() {
