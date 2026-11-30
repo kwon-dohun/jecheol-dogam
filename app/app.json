@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "제철도감 OCR PoC",
+    "name": "제철도감",
     "slug": "jecheol-ocr-poc",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,7 +8,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "dev.jecheol.ocrpoc"
+      "bundleIdentifier": "dev.jecheol.dogam"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "dev.jecheol.ocrpoc",
+      "package": "dev.jecheol.dogam",
       "allowBackup": false,
       "blockedPermissions": ["android.permission.RECORD_AUDIO"]
     },
