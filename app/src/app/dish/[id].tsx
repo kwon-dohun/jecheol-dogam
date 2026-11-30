@@ -22,6 +22,11 @@ const KIND: Record<string, string> = {
   seafood: "조개·해산물",
   regional: "지역 음식",
 };
+// 안전 문구 (P-SAFE-01)
+const SAFETY = {
+  cook: "충분히 익혀 드세요.",
+  "raw-caution": "신선한 것을 바로 드시고, 면역이 약하면 익혀 드세요.",
+};
 const MARK = ["transparent", C.success, "transparent", "#f0a060"]; // 제철 초록 · 막바지 주황 (절정은 무지개 칸)
 
 export default function Dish() {
@@ -78,6 +83,12 @@ export default function Dish() {
           </View>
         </View>
         {!!food.intro && <Text style={s.body}>{food.intro}</Text>}
+        {!!food.safetyNote && (
+          <View style={s.safety}>
+            <Feather name="alert-circle" size={16} color={C.alert} />
+            <Text style={[s.body, { flex: 1 }]}>{SAFETY[food.safetyNote]}</Text>
+          </View>
+        )}
 
         {food.type === "seasonal" && (
           <>
@@ -114,14 +125,28 @@ export default function Dish() {
           </Card>
         )}
 
-        {!!food.originsText && (
+        {(!!food.originsText || !!food.howToPick?.length) && (
           <>
             <View style={s.band} />
             <Text style={s.h2}>어디서 사나</Text>
-            <Card style={s.origin}>
-              <Feather name="map-pin" size={20} color={C.ink} />
-              <Text style={[s.item, { flex: 1 }]}>이름난 산지 · {food.originsText}</Text>
-            </Card>
+            {!!food.howToPick?.length && (
+              <Card style={{ gap: 10 }}>
+                <Text style={s.item}>고르는 법</Text>
+                {food.howToPick.map((t) => (
+                  <View key={t} style={s.check}>
+                    <Feather name="check" size={16} color={C.success} />
+                    <Text style={[s.body, { flex: 1 }]}>{t}</Text>
+                  </View>
+                ))}
+                {!!food.howToStore && <Text style={s.sub}>보관 · {food.howToStore}</Text>}
+              </Card>
+            )}
+            {!!food.originsText && (
+              <Card style={s.origin}>
+                <Feather name="map-pin" size={20} color={C.ink} />
+                <Text style={[s.item, { flex: 1 }]}>이름난 산지 · {food.originsText}</Text>
+              </Card>
+            )}
           </>
         )}
       </ScrollView>
@@ -199,6 +224,15 @@ const s = StyleSheet.create({
   item: { fontSize: 15, fontWeight: "800", color: C.ink },
   band: { height: 6, backgroundColor: C.lineSoft, marginHorizontal: -20 },
   h2: { fontFamily: F.title, fontSize: 22, color: C.green },
+  safety: {
+    flexDirection: "row",
+    gap: 8,
+    alignItems: "flex-start",
+    backgroundColor: "#fdecea",
+    borderRadius: 14,
+    padding: 12,
+  },
+  check: { flexDirection: "row", gap: 8, alignItems: "flex-start" },
   origin: { flexDirection: "row", alignItems: "center", gap: 12 },
   bottom: { position: "absolute", left: 20, right: 20, bottom: 28 },
 });

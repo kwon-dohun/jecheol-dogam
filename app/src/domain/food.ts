@@ -14,6 +14,9 @@ export type Food = {
   originsText?: string;
   image?: string;
   dogamSeason?: string;
+  howToPick?: string[];
+  howToStore?: string;
+  safetyNote?: "cook" | "raw-caution" | null;
 };
 
 export type SealState = { normal: boolean; holo: boolean; gold: boolean };

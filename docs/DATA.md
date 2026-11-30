@@ -7,7 +7,7 @@
 ## 1. 데이터 구성
 
 ### 1-1. 앱 내장 데이터 (DB에 올리지 않음, ADR-0003)
-`data/foods.json` — 제철 음식 데이터. 앱 업데이트 또는 EAS Update로 바뀐다. **`tools/build_foods.py`가 `design/season-data.md`·`food-roster-v2.md`·`asset-map.md`에서 생성한다** (JSON을 손으로 고치지 않는다). 2026-11-27 v1에 들어간 필드: id, name, aliases, type, category, seasonByMonth, dogamSeason, originsText, intro, easyToBuy, sourceGrade, image. 나머지 필드(origins 키, howToPick, safetyNote, affiliate)는 그 기능을 만들 때 추가한다.
+`data/foods.json` — 제철 음식 데이터. 앱 업데이트 또는 EAS Update로 바뀐다. **`tools/build_foods.py`가 `design/season-data.md`·`food-roster-v2.md`·`asset-map.md`에서 생성한다** (JSON을 손으로 고치지 않는다). 2026-11-27 v1에 들어간 필드: id, name, aliases, type, category, seasonByMonth, dogamSeason, originsText, intro, easyToBuy, sourceGrade, image. 2026-11-30 추가: howToPick, howToStore, safetyNote (`design/food-content.json`, 근거 미확인 초안 — `design/food-content.md`). 나머지 필드(origins 키, affiliate)는 그 기능을 만들 때 추가한다.
 
 | 필드 | 타입 | 설명 |
 |---|---|---|

@@ -50,6 +50,14 @@ for name, region in [("군산 짬뽕", "전북 군산시"), ("전주 비빔밥",
         "originsText": region, "intro": "", "easyToBuy": False, "sourceGrade": None, "image": asset[name],
     })
 
+# 소개·고르는 법·보관·안전 문구 (design/food-content.json, 근거 미확인 초안 — design/food-content.md)
+content = {c["name"]: c for c in json.loads(read("design/food-content.json"))}
+for f in foods:
+    c = content.get(f["name"])
+    if c:
+        f.update(intro=c["intro"], howToPick=c["howToPick"], howToStore=c["howToStore"], safetyNote=c["safetyNote"])
+assert len(content) == 30 and all(f["name"] in content for f in foods if f["type"] == "seasonal")
+
 # 자기 점검: 30종 + 지역 3종, id 중복 없음, 그림 파일 존재
 assert len(foods) == 33, len(foods)
 assert len({f["id"] for f in foods}) == 33
